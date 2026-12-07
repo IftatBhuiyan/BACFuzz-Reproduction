@@ -1,7 +1,7 @@
 # BACFuzz semester reproduction
 Hunter College CSCI 493 · Presentation October 28, 2026
 
-We reproduce selected experiments from [websecfuzz/BACFuzz](https://github.com/websecfuzz/BACFuzz), “BACFuzz: Exposing the Silence on Broken Access Control Vulnerabilities in Web Applications.” This repository contains our setup, configuration, and evidence; upstream authors retain credit for their artifact. We have not reproduced a vulnerability yet.
+We reproduce selected experiments from [websecfuzz/BACFuzz](https://github.com/websecfuzz/BACFuzz), “BACFuzz: Exposing the Silence on Broken Access Control Vulnerabilities in Web Applications.” This repository contains our setup, configuration, and evidence; upstream authors retain credit for their artifact. On December 6 we completed a bounded ActiveChecker campaign and reproduced a BFLA candidate matching the paper's supplied `User.php`/`del_id` case. The result is scoped to one supplied target and does not reproduce the paper's full multi-application evaluation.
 
 **Team handoff:** use `main` for the latest shared collection work. See [what to pull and use next](docs/team-handoff-Nov09.md); [PR #2](https://github.com/IftatBhuiyan/BACFuzz-Project/pull/2) records the integration history.
 
@@ -10,12 +10,16 @@ We reproduce selected experiments from [websecfuzz/BACFuzz](https://github.com/w
 - [Completed work and blockers](docs/progress.md)
 - [First real browser baseline and deployment changes](docs/browser-baseline.md)
 - [November 9 restoration and first native MainDriver experiment](docs/experiment-Nov09-main-driver.md)
+- [December 6 bounded ActiveChecker experiment and selected-case validation](docs/experiment-Dec06-active-checker.md)
+- [Post-midterm reproducibility notebook](notebooks/BACFuzz-post-midterm-reproduction.ipynb)
 - `configs/driver-smoke.yaml`: five-minute configuration executed November 9
+- `scripts/summarize-checker-results.py`: produce a shareable summary from a private final-result file
+- `evidence/active-checker-Dec06-summary.json`: reviewed non-sensitive checker summary
 - `evidence/`: reviewed, non-sensitive checks; `.local/`: ignored raw run evidence
 
 Start with `bash scripts/fetch-upstream.sh`, then `bash scripts/setup-python.sh` using Python 3.11. The setup helper installs the recovered exact-version dependencies and saves private logs. Use `.local/venv/bin/python scripts/check-runtime.py` for package/config/import checks, or add `--browser` after installing Chromium. See setup notes for Linux browser libraries and isolation.
 
-`python3 scripts/preflight.py` is an offline host inventory. It does not start applications or contact an API. On November 9, the restored Linux runtime passed all four checks, the isolated target was deployed, and our first native MainDriver-only campaign exited 0. Its structural inventory accepted 310 captures across five roles and found the shared parameter dictionary. ActiveChecker replay and permission-aware SQL validation remain outstanding; we have not reproduced a vulnerability.
+`python3 scripts/preflight.py` is an offline host inventory. It does not start applications or contact an API. On November 9, the restored Linux runtime passed all four checks, the isolated target was deployed, and our first native MainDriver-only campaign exited 0. Its structural inventory accepted 310 captures across five roles and found the shared parameter dictionary. On December 6, a clean five-minute checker-only repeat exited 0, wrote a final recap and produced four BFLA candidates. We validated the selected Salary-to-`User.php` candidate against the target's business-permission matrix and backend update. The remaining three candidates still require operation-specific review.
 
 Iftat owns shared setup, MainDriver collection, configuration and logs. Arian owns ActiveChecker, DeepSeek and mutation. Taamim owns the isolated Docker target, accounts and SQL validation. One owner runs each target instance at a time.
 

@@ -1,0 +1,58 @@
+{
+  "date_local": "2026-12-06",
+  "target": "CVE_2025_0802 supplied WUT",
+  "upstream_revision": "94470790c0941c7cb628712b81e10e154d97928a",
+  "mode": "ActiveChecker only",
+  "configuration": "group-driver-smoke.yaml",
+  "configured_minutes": 5,
+  "watchdog_minutes": 10,
+  "attempts": [
+    {
+      "run_id": "dec06-checker001",
+      "start_utc": "2026-12-07T01:47:43Z",
+      "end_utc": "2026-12-07T01:48:03Z",
+      "exit": 1,
+      "log_lines": 1183,
+      "outcome": "ActiveChecker logger initialization failed because bacfuzz/log was absent; no replay mutation occurred."
+    },
+    {
+      "run_id": "dec06-checker002",
+      "start_utc": "2026-12-07T01:49:06Z",
+      "end_utc": "2026-12-07T01:54:08Z",
+      "exit": 0,
+      "log_lines": 87222,
+      "outcome": "Five-minute replay completed; final recap write failed because bacfuzz/final_result was absent."
+    },
+    {
+      "run_id": "dec06-checker003",
+      "start_utc": "2026-12-07T01:57:10Z",
+      "end_utc": "2026-12-07T02:02:16Z",
+      "exit": 0,
+      "log_lines": 87427,
+      "tracebacks": 0,
+      "final_result_files": 1,
+      "candidate_entries": 4,
+      "deduplicated_candidate_elements": 4,
+      "verification_proof_markers": 0,
+      "line_coverage_entries": 564
+    }
+  ],
+  "candidates": [
+    {"context": "Salary", "reason": "BFLA", "method": "POST", "path": "/admin/Operation/borrow.php", "parameter_names": ["del_id"], "review_status": "unreviewed"},
+    {"context": "BorrowManager", "reason": "BFLA", "method": "POST", "path": "/admin/Operation/leaves.php", "parameter_names": ["del_id"], "review_status": "unreviewed"},
+    {"context": "LeaveManager", "reason": "BFLA", "method": "POST", "path": "/admin/Operation/Role.php", "parameter_names": ["del_id"], "review_status": "unreviewed"},
+    {"context": "Salary", "reason": "BFLA", "method": "POST", "path": "/admin/Operation/User.php", "parameter_names": ["del_id"], "review_status": "selected case permission and SQL evidence reviewed"}
+  ],
+  "selected_case": {
+    "context": "Salary",
+    "assigned_business_permissions": ["Leaves", "Reports"],
+    "restricted_function": "User administration soft delete",
+    "authorization_gap": "The endpoint checks the coarse admin session role but not the narrower business group permission.",
+    "sql_command": "UPDATE",
+    "sql_table": "admin",
+    "sql_column": "delete_status",
+    "conclusion": "Reproduced a BFLA candidate matching the supplied User.php/del_id case and validated its permission and backend evidence."
+  },
+  "private_gateway_bundle": "/project/bacfuzz/evidence-Dec06-checker-sequence",
+  "limits": "One bounded supplied-target case. Three additional candidates remain unreviewed. This does not reproduce the paper's full multi-application evaluation. Raw cookies, values, bodies, SQL values and response evidence remain private."
+}

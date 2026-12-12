@@ -11,6 +11,7 @@ We reproduce selected experiments from [websecfuzz/BACFuzz](https://github.com/w
 - [First real browser baseline and deployment changes](docs/browser-baseline.md)
 - [November 9 restoration and first native MainDriver experiment](docs/experiment-Nov09-main-driver.md)
 - [December 6 bounded ActiveChecker experiment and selected-case validation](docs/experiment-Dec06-active-checker.md)
+- [Run a fresh bounded checker experiment on SPHERE](docs/run-fresh-checker.md)
 - [Post-midterm reproducibility notebook](notebooks/BACFuzz-post-midterm-reproduction.ipynb)
 - `configs/driver-smoke.yaml`: five-minute configuration executed November 9
 - `scripts/summarize-checker-results.py`: produce a shareable summary from a private final-result file

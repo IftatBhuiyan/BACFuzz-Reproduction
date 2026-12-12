@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-12",
+  "main_driver": {
+    "authentication_errors": {
+      "CVE_2024_9082": 150,
+      "CVE_2025_0843": 10,
+      "CVE_2025_3537": 63
+    },
+    "reference_parameters": 0,
+    "targets": {
+      "CVE_2024_9082": {
+        "dictionary_files": 1,
+        "exit": 0,
+        "role_files": {
+          "Admin": 79,
+          "Anonymous": 24,
+          "Staff": 69
+        },
+        "total_files": 173
+      },
+      "CVE_2025_0843": {
+        "dictionary_files": 1,
+        "exit": 0,
+        "role_files": {
+          "Admin": 9,
+          "Anonymous": 20,
+          "User": 20
+        },
+        "total_files": 50
+      },
+      "CVE_2025_3537": {
+        "dictionary_files": 1,
+        "exit": 0,
+        "role_files": {
+          "Admin": 79,
+          "Anonymous": 4,
+          "Employee": 10
+        },
+        "total_files": 94
+      }
+    }
+  },
+  "active_checker": {
+    "targets": {
+      "CVE_2024_9082": {
+        "candidate_entries": 2,
+        "exit": 0,
+        "line_coverage_entries": 640,
+        "log_lines": 69149,
+        "methods": {
+          "POST": 2
+        },
+        "reasons": {
+          "BFLA": 2
+        },
+        "roles": {
+          "Anonymous": 1,
+          "Staff": 1
+        },
+        "sql_evidence_entries": 2,
+        "tracebacks": 0,
+        "verification_proof_entries": 0
+      },
+      "CVE_2025_0843": {
+        "candidate_entries": 2,
+        "exit": 0,
+        "line_coverage_entries": 60,
+        "log_lines": 87806,
+        "methods": {
+          "GET": 1,
+          "POST": 1
+        },
+        "reasons": {
+          "BFLA": 2
+        },
+        "roles": {
+          "Anonymous": 1,
+          "User": 1
+        },
+        "sql_evidence_entries": 2,
+        "tracebacks": 0,
+        "verification_proof_entries": 0
+      },
+      "CVE_2025_3537": {
+        "candidate_entries": 3,
+        "exit": 0,
+        "line_coverage_entries": 129,
+        "log_lines": 38243,
+        "methods": {
+          "GET": 1,
+          "POST": 2
+        },
+        "reasons": {
+          "BFLA": 3
+        },
+        "roles": {
+          "Anonymous": 1,
+          "Employee": 2
+        },
+        "sql_evidence_entries": 3,
+        "tracebacks": 0,
+        "verification_proof_entries": 0
+      }
+    }
+  },
+  "limits": [
+    "The DeepSeek credential was unavailable, so the LLM selected zero reference parameters and these runs do not establish complete BOLA coverage.",
+    "The seven new BFLA entries are candidates pending operation-specific permission review.",
+    "The app_smf target references an absent WUT/_resources/db.sql seed in the pinned public artifact."
+  ]
+}

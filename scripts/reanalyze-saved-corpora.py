@@ -103,6 +103,8 @@ def main() -> int:
     from HTTPRequest import convert_request_to_yaml, convert_yaml_file_to_request
     from config import config
 
+    config.load_config(str(upstream / "configs" / "config-general.yaml"))
+
     stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     run_dir = args.run_root / f"deepseek-reanalysis-{stamp}"
     if not args.dry_run:
@@ -120,6 +122,7 @@ def main() -> int:
     per_target: dict[str, dict[str, object]] = {}
 
     for target in args.targets:
+        config.data["PROJECT_NAME"] = target
         target_dir = attack_root / target
         if not target_dir.is_dir():
             per_target[target] = {"status": "missing_corpus"}

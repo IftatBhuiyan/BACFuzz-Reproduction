@@ -16,6 +16,7 @@ We reproduce selected experiments from [websecfuzz/BACFuzz](https://github.com/w
 - [Post-midterm reproducibility notebook](notebooks/BACFuzz-post-midterm-reproduction.ipynb)
 - `configs/driver-smoke.yaml`: five-minute configuration executed November 9
 - `scripts/summarize-checker-results.py`: produce a shareable summary from a private final-result file
+- `scripts/run-remaining-artifact-targets.sh`: sequential bounded runner for the six remaining supplied CVE targets
 - `evidence/active-checker-Dec06-summary.json`: reviewed non-sensitive checker summary
 - `evidence/multi-target-Dec12-summary.json`: reviewed aggregate results for the three December 12 targets
 - `evidence/`: reviewed, non-sensitive checks; `.local/`: ignored raw run evidence

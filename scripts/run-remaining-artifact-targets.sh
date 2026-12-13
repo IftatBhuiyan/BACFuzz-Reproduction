@@ -8,6 +8,7 @@ FUZZER_DIR="$UPSTREAM_ROOT/bacfuzz/fuzzer"
 WUT_ROOT="$UPSTREAM_ROOT/WUT"
 PYTHON="$PROJECT_ROOT/.local/venv/bin/python"
 RUN_ROOT="${RUN_ROOT:-/srv/bacfuzz/runs}"
+TARGET_WAIT_ATTEMPTS="${TARGET_WAIT_ATTEMPTS:-60}"
 
 declare -a TARGETS=(
   CVE_2023_43663
@@ -17,6 +18,10 @@ declare -a TARGETS=(
   CVE_2024_55232
   CVE_2024_7658
 )
+
+if [[ -n "${TARGETS_OVERRIDE:-}" ]]; then
+  read -r -a TARGETS <<< "$TARGETS_OVERRIDE"
+fi
 
 declare -A TARGET_URLS=(
   [CVE_2023_43663]="http://localhost:8088/"
@@ -59,7 +64,7 @@ wait_for_target() {
   local url="$1"
   local code=""
   local attempt
-  for attempt in $(seq 1 60); do
+  for attempt in $(seq 1 "$TARGET_WAIT_ATTEMPTS"); do
     code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 3 "$url" 2>/dev/null || true)"
     if [[ "$code" == 200 || "$code" == 301 || "$code" == 302 ]]; then
       printf '%s\n' "$code"

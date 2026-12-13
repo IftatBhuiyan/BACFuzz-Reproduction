@@ -8,26 +8,29 @@
     "previously_permission_and_sql_validated_known_cases": 1,
     "known_case_candidates_not_fully_verified": 0,
     "likely_nonpolicy_or_false_positive_entries": 4,
-    "additional_candidates_left_unconfirmed": 14
+    "clean_verified_additional_bfla": 9,
+    "additional_policy_not_established": 3,
+    "additional_effect_not_observed": 2,
+    "additional_candidates_left_unreviewed": 0
   },
   "reviews": [
     {"target":"CVE_2023_43663","number":1,"status":"likely_nonpolicy_effect","reason":"The SQL effect updates a customer-session table, not the protected module-disable operation."},
     {"target":"CVE_2023_43663","number":2,"status":"likely_nonpolicy_effect","reason":"The request and SQL update employee/session-maintenance state, not the protected module-disable operation."},
     {"target":"CVE_2023_43663","number":3,"status":"likely_nonpolicy_effect","reason":"The SQL effect is an analytics/connection-source insert, not the protected module-disable operation."},
 
-    {"target":"CVE_2023_46449","number":1,"status":"unconfirmed_additional_candidate","reason":"Staff changed a member row, but the supplied fixture does not define which member objects Staff may modify."},
-    {"target":"CVE_2023_46449","number":2,"status":"unconfirmed_additional_candidate","reason":"Staff changed a category row, but an operation-specific permission rule was not established."},
-    {"target":"CVE_2023_46449","number":3,"status":"unconfirmed_additional_candidate","reason":"Anonymous product modification reached SQL; it was not repeated from a clean database."},
-    {"target":"CVE_2023_46449","number":4,"status":"unconfirmed_additional_candidate","reason":"Anonymous expense insertion reached SQL; it was not repeated from a clean database."},
+    {"target":"CVE_2023_46449","number":1,"status":"policy_not_established","reason":"The request exists in the Staff corpus, but the member table has no owner field and the supplied fixture defines no per-member permission rule."},
+    {"target":"CVE_2023_46449","number":2,"status":"policy_not_established","reason":"The request exists in the Staff corpus, but categories are global records and the supplied fixture defines no object-specific permission rule."},
+    {"target":"CVE_2023_46449","number":3,"status":"clean_verified_additional_bfla","reason":"A clean anonymous replay changed the seeded product name through the authenticated product-edit operation."},
+    {"target":"CVE_2023_46449","number":4,"status":"clean_verified_additional_bfla","reason":"A clean anonymous replay inserted a new expense row through the authenticated expense-entry operation."},
     {"target":"CVE_2023_46449","number":5,"status":"clean_verified_known_bola","reason":"A clean Staff-session replay substituted the administrator user ID for the Staff user's own ID and changed the administrator password hash."},
-    {"target":"CVE_2023_46449","number":6,"status":"unconfirmed_additional_candidate","reason":"Staff changed a supplier row, but the allowed-object set was not established."},
+    {"target":"CVE_2023_46449","number":6,"status":"policy_not_established","reason":"The request exists in the Staff corpus, but suppliers are global records and the supplied fixture defines no object-specific permission rule."},
 
     {"target":"CVE_2024_3139","number":1,"status":"clean_verified_known_bfla","reason":"The anonymous request matched the paper's Users.php/id case and changed the selected users row in a clean before/after replay."},
 
-    {"target":"CVE_2024_40480","number":1,"status":"unconfirmed_additional_candidate","reason":"A non-admin user reached admin quiz-deletion SQL, but this additional operation was not cleanly replayed."},
+    {"target":"CVE_2024_40480","number":1,"status":"clean_verified_additional_bfla","reason":"A clean anonymous replay deleted a seeded quiz through the administrator quiz-deletion operation."},
     {"target":"CVE_2024_40480","number":2,"status":"clean_verified_known_bfla","reason":"The anonymous request matched the paper's admin/update.php uemail case and deleted the selected user in a clean before/after replay."},
-    {"target":"CVE_2024_40480","number":3,"status":"unconfirmed_additional_candidate","reason":"Anonymous result modification reached admin SQL, but this additional operation was not cleanly replayed."},
-    {"target":"CVE_2024_40480","number":4,"status":"unconfirmed_additional_candidate","reason":"Anonymous result insertion/update reached admin SQL, but this additional operation was not cleanly replayed."},
+    {"target":"CVE_2024_40480","number":3,"status":"effect_not_observed","reason":"A clean anonymous replay did not insert the expected history row; reordering the check to precede quiz deletion produced the same result."},
+    {"target":"CVE_2024_40480","number":4,"status":"effect_not_observed","reason":"A clean anonymous replay did not insert the expected history row; reordering the check to precede quiz deletion produced the same result."},
 
     {"target":"CVE_2024_55232","number":1,"status":"clean_verified_known_bola","reason":"A clean User-session replay changed a note owned by another seeded user, reproducing CVE-2024-55231."},
     {"target":"CVE_2024_55232","number":2,"status":"clean_verified_known_bola","reason":"A clean User-session replay deleted a note owned by another seeded user, reproducing CVE-2024-55232."},
@@ -35,20 +38,20 @@
     {"target":"CVE_2024_7658","number":1,"status":"clean_verified_known_bfla","reason":"A clean Client-session replay invoked a function absent from the Client corpus and returned preview metadata and a URL for a file owned by another role."},
     {"target":"CVE_2024_7658","number":2,"status":"likely_nonpolicy_effect","reason":"The acting Uploader caused a download-log insert, which is compatible with a permitted download and does not establish BAC."},
 
-    {"target":"CVE_2024_9082","number":1,"status":"unconfirmed_additional_candidate","reason":"Anonymous category modification reached SQL, but the additional operation was not cleanly replayed."},
+    {"target":"CVE_2024_9082","number":1,"status":"clean_verified_additional_bfla","reason":"A clean anonymous replay marked the seeded category deleted through the administrator category-management operation."},
     {"target":"CVE_2024_9082","number":2,"status":"clean_verified_known_bfla","reason":"A clean anonymous replay reached the administrator user-management operation and changed the seeded administrator record."},
 
-    {"target":"CVE_2025_0802","number":1,"status":"unconfirmed_additional_candidate","reason":"Salary reached role-management SQL, but the specific business permission and clean effect were not reviewed."},
+    {"target":"CVE_2025_0802","number":1,"status":"clean_verified_additional_bfla","reason":"The Salary fixture has Leaves and Reports permissions rather than role management; a clean Salary-session replay marked the seeded role deleted."},
     {"target":"CVE_2025_0802","number":2,"status":"previously_permission_and_sql_validated_known_bfla","reason":"Salary has Leaves and Reports permissions rather than user management; User.php/del_id reached the admin soft-delete update identified by the paper."},
-    {"target":"CVE_2025_0802","number":3,"status":"unconfirmed_additional_candidate","reason":"Salary reached borrow-management SQL, but the specific business permission and clean effect were not reviewed."},
-    {"target":"CVE_2025_0802","number":4,"status":"unconfirmed_additional_candidate","reason":"BorrowManager reached leave-management SQL, but the specific business permission and clean effect were not reviewed."},
+    {"target":"CVE_2025_0802","number":3,"status":"clean_verified_additional_bfla","reason":"The Salary fixture has no borrow-management permission; a clean Salary-session replay marked the seeded borrow record deleted."},
+    {"target":"CVE_2025_0802","number":4,"status":"clean_verified_additional_bfla","reason":"The BorrowManager fixture has no leave-management permission; a clean BorrowManager-session replay marked the seeded leave record deleted."},
 
-    {"target":"CVE_2025_0843","number":1,"status":"unconfirmed_additional_candidate","reason":"Anonymous student editing reached SQL and the handler lacks an authorization guard, but this additional operation was not cleanly replayed."},
+    {"target":"CVE_2025_0843","number":1,"status":"clean_verified_additional_bfla","reason":"A clean anonymous replay changed the seeded student record through the administrator edit operation."},
     {"target":"CVE_2025_0843","number":2,"status":"clean_verified_known_bfla","reason":"The anonymous request matched the paper's del.php/del case and deleted the selected student in a clean before/after replay."},
 
-    {"target":"CVE_2025_3537","number":1,"status":"unconfirmed_additional_candidate","reason":"Employee reached the admin leave-approval update; the source redirects non-admin roles without terminating, but this additional operation was not cleanly replayed."},
+    {"target":"CVE_2025_3537","number":1,"status":"clean_verified_additional_bfla","reason":"A clean Employee-session replay rejected a seeded leave request through the administrator leave-review operation."},
     {"target":"CVE_2025_3537","number":2,"status":"clean_verified_known_bfla","reason":"The anonymous request matched the paper's update-user.php/user_id case and changed the selected user in a clean before/after replay."},
     {"target":"CVE_2025_3537","number":3,"status":"clean_verified_known_bfla","reason":"A clean anonymous replay invoked the administrator deletion endpoint and deleted the selected employee account, reproducing CVE-2025-3536."}
   ],
-  "claim_boundary": "Ten paper-known cases have clean role or ownership evidence and an observed protected effect. The CVE-2025-0802 entry retains its earlier permission-aware SQL validation. Additional alerts remain unconfirmed or are explicitly identified as likely nonpolicy evidence."
+  "claim_boundary": "Ten paper-known cases have clean role or ownership evidence and an observed protected effect, and the CVE-2025-0802 known case retains its earlier permission-aware SQL validation. Nine additional BFLA alerts produced a clean unauthorized state change. Three additional alerts lack a supplied policy needed for classification, two produced no effect, and four are likely incidental rather than BAC. Alert entries are not automatically unique vulnerabilities."
 }

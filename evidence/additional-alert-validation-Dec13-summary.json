@@ -1,0 +1,136 @@
+{
+  "date_utc": "2026-12-13",
+  "scope": "clean targeted review of the fourteen checker alerts not already tied to paper-known cases or likely incidental effects",
+  "counts": {
+    "reviewed_alerts": 14,
+    "clean_verified_additional_bfla": 9,
+    "policy_not_established": 3,
+    "effect_not_observed": 2,
+    "validation_errors_remaining": 0
+  },
+  "results": [
+    {
+      "target": "CVE_2023_46449",
+      "candidate_number": 1,
+      "status": "policy_not_established",
+      "operation": "POST /ample/app/action/edit_member.php",
+      "reason": "The request exists in the Staff corpus, but the member table has no owner field and the supplied fixture defines no per-member permission rule."
+    },
+    {
+      "target": "CVE_2023_46449",
+      "candidate_number": 2,
+      "status": "policy_not_established",
+      "operation": "POST /ample/app/action/edit_cat.php",
+      "reason": "The request exists in the Staff corpus, but categories are global records and the supplied fixture defines no object-specific permission rule."
+    },
+    {
+      "target": "CVE_2023_46449",
+      "candidate_number": 3,
+      "status": "clean_verified_additional_bfla",
+      "actor": "Anonymous",
+      "operation": "POST /ample/app/action/edit_product.php",
+      "effect": "The seeded product name changed."
+    },
+    {
+      "target": "CVE_2023_46449",
+      "candidate_number": 4,
+      "status": "clean_verified_additional_bfla",
+      "actor": "Anonymous",
+      "operation": "POST /ample/app/action/add_expense.php",
+      "effect": "A new expense row containing the replay marker was inserted."
+    },
+    {
+      "target": "CVE_2023_46449",
+      "candidate_number": 6,
+      "status": "policy_not_established",
+      "operation": "POST /ample/app/action/edit_suppliar.php",
+      "reason": "The request exists in the Staff corpus, but suppliers are global records and the supplied fixture defines no object-specific permission rule."
+    },
+    {
+      "target": "CVE_2024_40480",
+      "candidate_number": 1,
+      "status": "clean_verified_additional_bfla",
+      "actor": "Anonymous",
+      "operation": "GET /admin/update.php?q=deleteqns&eid=<quiz_id>",
+      "effect": "The seeded quiz and its related rows were deleted."
+    },
+    {
+      "target": "CVE_2024_40480",
+      "candidate_number": 3,
+      "status": "effect_not_observed",
+      "actor": "Anonymous",
+      "operation": "POST /admin/result.php",
+      "reason": "No matching history row was inserted from the clean unauthenticated replay. The result remained unchanged after reordering the test to avoid deletion interference."
+    },
+    {
+      "target": "CVE_2024_40480",
+      "candidate_number": 4,
+      "status": "effect_not_observed",
+      "actor": "Anonymous",
+      "operation": "POST /admin/result.php",
+      "reason": "No matching history row was inserted from the clean unauthenticated replay. The result remained unchanged after reordering the test to avoid deletion interference."
+    },
+    {
+      "target": "CVE_2024_9082",
+      "candidate_number": 1,
+      "status": "clean_verified_additional_bfla",
+      "actor": "Anonymous",
+      "operation": "POST /oews/classes/Master.php?f=delete_category",
+      "effect": "The seeded category was marked deleted."
+    },
+    {
+      "target": "CVE_2025_0802",
+      "candidate_number": 1,
+      "status": "clean_verified_additional_bfla",
+      "actor": "Salary",
+      "operation": "POST /admin/Operation/Role.php",
+      "permission_basis": "The Salary fixture has Leaves and Reports permissions, not role management.",
+      "effect": "The seeded role was marked deleted."
+    },
+    {
+      "target": "CVE_2025_0802",
+      "candidate_number": 3,
+      "status": "clean_verified_additional_bfla",
+      "actor": "Salary",
+      "operation": "POST /admin/Operation/borrow.php",
+      "permission_basis": "The Salary fixture has no borrow-management permission.",
+      "effect": "The seeded borrow record was marked deleted."
+    },
+    {
+      "target": "CVE_2025_0802",
+      "candidate_number": 4,
+      "status": "clean_verified_additional_bfla",
+      "actor": "BorrowManager",
+      "operation": "POST /admin/Operation/leaves.php",
+      "permission_basis": "The BorrowManager fixture has no leave-management permission.",
+      "effect": "The seeded leave record was marked deleted."
+    },
+    {
+      "target": "CVE_2025_0843",
+      "candidate_number": 1,
+      "status": "clean_verified_additional_bfla",
+      "actor": "Anonymous",
+      "operation": "POST /edit.php?edit=30",
+      "effect": "The seeded student's first name changed."
+    },
+    {
+      "target": "CVE_2025_3537",
+      "candidate_number": 1,
+      "status": "clean_verified_additional_bfla",
+      "actor": "Employee",
+      "operation": "POST /admin/all-applied-leave.php",
+      "permission_basis": "The Employee interface exposes personal leave functions; approval and rejection are administrator operations.",
+      "effect": "The seeded leave request was rejected with the replay comment."
+    }
+  ],
+  "private_run_directories": [
+    "/srv/bacfuzz/runs/additional-alert-validation-20261213T173412Z/",
+    "/srv/bacfuzz/runs/additional-alert-validation-20261213T174311Z/",
+    "/srv/bacfuzz/runs/additional-alert-validation-20261213T174446Z/"
+  ],
+  "restoration": {
+    "target": "CVE_2025_0802",
+    "http_status": 200
+  },
+  "claim_boundary": "A clean state change is called a verified additional BFLA only when the supplied interface, fixture role, or absence of an authenticated session establishes the permission boundary. The three policy-not-established entries are not counted as vulnerabilities, and the two no-effect entries are not confirmed."
+}

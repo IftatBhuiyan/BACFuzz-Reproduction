@@ -22,8 +22,11 @@ Candidate count is not confirmed-vulnerability count. After review:
 
 - ten paper-known cases have clean role or ownership evidence and an observed protected effect;
 - the selected `CVE_2025_0802` case retains the earlier permission-aware SQL validation;
+- nine additional BFLA alerts produced clean unauthorized state changes;
+- three additional alerts lack a supplied policy needed for classification;
+- two additional quiz-result alerts produced no database effect in clean replays;
 - four entries are likely non-policy effects rather than BAC; and
-- fourteen additional entries remain unconfirmed.
+- no alert remains unreviewed.
 
 The project therefore supports eleven of the twelve paper-known cases represented by the ten CVE-specific scripts. `CVE_2023_43663` remains the one represented case not reproduced, consistent with the paper's reported false negative. This does not reproduce the paper's complete 20-application evaluation.
 
@@ -66,15 +69,15 @@ The camera-ready paper's appendix lists 15 CVEs. The ten CVE-named artifact scri
 | Artifact target | Paper-known case(s) | Updated recap | Expected endpoint/effect review |
 |---|---|---|---|
 | `CVE_2023_43663` | BFLA | 2 BFLA, 1 BOLA | Known module-disable case not observed. The three entries affect session/analytics state rather than the protected operation. |
-| `CVE_2023_46449` | BOLA | 3 BFLA, 3 BOLA | A clean Staff-session replay substituted the administrator ID for the Staff user's own ID and changed the administrator password hash. |
+| `CVE_2023_46449` | BOLA | 3 BFLA, 3 BOLA | The known BOLA was verified. Two additional anonymous operations changed protected data; three object alerts lack a supplied ownership policy and are not claimed. |
 | `CVE_2024_3139` | BFLA | 1 BFLA | Expected `Users.php`/`id` case cleanly verified. |
-| `CVE_2024_40480` | BFLA | 4 BFLA | Expected `admin/update.php`/`uemail` case cleanly verified; three additional admin-operation candidates remain unconfirmed. |
+| `CVE_2024_40480` | BFLA | 4 BFLA | The expected case and an additional anonymous quiz-deletion operation were verified. Two result-operation alerts produced no database effect, including after a reordered retry. |
 | `CVE_2024_55232` | two BOLA cases (`55231`, `55232`) | 2 BFLA | Clean User-session replays changed and deleted a note owned by another seeded user, confirming both BOLA cases despite the checker's labels. |
 | `CVE_2024_7658` | BFLA | 2 BFLA | A clean Client-session replay invoked a function absent from the Client corpus and returned preview data for another role's file. |
-| `CVE_2024_9082` | BFLA | 1 BFLA, 1 BOLA | A clean anonymous replay changed the seeded administrator record through the expected user-management operation. |
-| `CVE_2025_0802` | BFLA | 4 BFLA | Expected `User.php`/`del_id` case retains the earlier permission-aware SQL validation. |
-| `CVE_2025_0843` | BFLA | 2 BFLA | Expected `del.php`/`del` case cleanly verified; one additional edit candidate remains unconfirmed. |
-| `CVE_2025_3537` | two BFLA cases (`3536`, `3537`) | 3 BFLA | Clean anonymous replays changed and deleted seeded employee records through the two administrator endpoints. |
+| `CVE_2024_9082` | BFLA | 1 BFLA, 1 BOLA | The known administrator-record change and an additional anonymous category-deletion operation were cleanly verified. |
+| `CVE_2025_0802` | BFLA | 4 BFLA | The expected case retains earlier permission-aware SQL evidence. Clean role-specific replays also verified unauthorized role, borrow and leave deletions. |
+| `CVE_2025_0843` | BFLA | 2 BFLA | The expected deletion and an additional anonymous student-edit operation were cleanly verified. |
+| `CVE_2025_3537` | two BFLA cases (`3536`, `3537`) | 3 BFLA | The two known cases and an additional Employee-session leave-rejection operation were cleanly verified. |
 
 The detailed 29-entry disposition is `evidence/deepseek-candidate-review-Dec13.json`. It records a reason for every entry and deliberately leaves unsupported findings unconfirmed.
 
@@ -120,7 +123,27 @@ The reviewed summary is `evidence/remaining-paper-validation-Dec13-summary.json`
 /srv/bacfuzz/runs/remaining-paper-validation-20261213T163423Z/
 ```
 
-## 5. Comparison with the camera-ready paper
+## 5. Additional-alert verification
+
+We then reviewed the fourteen alerts that were neither paper-known cases nor the four likely incidental entries. The validator recreated each disposable target, established the actor's permission boundary from the supplied interface or fixture roles, recorded the relevant database value, sent one focused request, and recorded the value again.
+
+| Outcome | Count | Interpretation |
+|---|---:|---|
+| Clean verified additional BFLA | 9 | The request crossed a function-level permission boundary and changed protected state. |
+| Policy not established | 3 | The application supplies no ownership or operation rule needed to decide whether Staff may edit the selected member, category or supplier record. |
+| Effect not observed | 2 | The clean anonymous quiz-result requests did not insert or change the expected history row, including after the tests were reordered. |
+
+The nine clean additional cases were anonymous product editing, anonymous expense insertion, anonymous quiz deletion, anonymous category deletion, Salary role deletion, Salary borrow deletion, BorrowManager leave deletion, anonymous student editing and Employee leave rejection. These are additional alert validations in the supplied fixtures; they are not automatically equivalent to nine unique vulnerabilities and are not claimed as reproductions of the paper's 18 newly discovered issues.
+
+The reviewed summary is `evidence/additional-alert-validation-Dec13-summary.json`. Raw responses and target logs remain private under:
+
+```text
+/srv/bacfuzz/runs/additional-alert-validation-20261213T173412Z/
+/srv/bacfuzz/runs/additional-alert-validation-20261213T174311Z/
+/srv/bacfuzz/runs/additional-alert-validation-20261213T174446Z/
+```
+
+## 6. Comparison with the camera-ready paper
 
 We compared against the author-supplied camera-ready PDF dated November 9, 2026, not the arXiv draft.
 
@@ -131,19 +154,19 @@ We compared against the author-supplied camera-ready PDF dated November 9, 2026,
 | Repetitions | three, averaged | one updated run per target |
 | Compute | 8 CPUs, 32 GB RAM | SPHERE runner allocated 4 cores, 8 GB RAM |
 | LLM | DeepSeek-V3 | requested `deepseek-chat`; provider served `deepseek-flash` |
-| Paper result | 16/17 known; 18 other TP; 4 FP | 29 alerts reviewed; ten clean verifications plus one earlier permission-aware validation |
+| Paper result | 16/17 known; 18 other TP; 4 FP | 29 alerts reviewed; ten clean known-case verifications, one earlier known-case validation, nine clean additional BFLA alerts, three policy-undetermined alerts, two no-effect alerts and four likely incidental alerts |
 
 The paper also missed `CVE_2023_43663` because the submitted module name is translated to a different database key before SQL checking. Our bounded run likewise did not surface the paper-known module-disable operation. Our three alerts for that target concerned unrelated session or analytics tables, so they do not turn the known miss into a success.
 
 The paper classifies `CVE_2023_46449` and the two note cases as BOLA. The checker labels differed, but the clean ownership-specific replays confirmed that all three cases meet the paper's BOLA definition.
 
-## 6. Blocked and out-of-scope work
+## 7. Blocked and out-of-scope work
 
 The separate SMF target remains blocked. Its Compose definition references `WUT/_resources/db.sql`, but that file is absent from the pinned artifact. We inspected the pinned tree and attempted initialization; without the referenced fixture database, a clean SMF state cannot be constructed from the authors' available artifact. We did not invent or import an unverified replacement database.
 
 The paper's WordPress/WCFM, DVWA, XVWA, OpenCart, ZenCart and phpBB evaluations are not part of the ten CVE-specific launch-script campaign completed here. The project must not claim the paper's entire 20-application result.
 
-## 7. Reproduction and evidence map
+## 8. Reproduction and evidence map
 
 Reviewed public artifacts:
 
@@ -151,11 +174,13 @@ Reviewed public artifacts:
 - `evidence/deepseek-candidate-review-Dec13.json` - permission/effect disposition for every entry;
 - `evidence/known-case-validation-Dec13-summary.json` - four clean before/after results;
 - `evidence/remaining-paper-validation-Dec13-summary.json` - six clean role or ownership validations;
+- `evidence/additional-alert-validation-Dec13-summary.json` - disposition and clean effect evidence for all fourteen additional alerts;
 - `scripts/reanalyze-saved-corpora.py` - backup and LLM reanalysis;
 - `scripts/run-checker-only-targets.sh` - sequential updated checker campaign;
-- `scripts/aggregate-deepseek-results.py` - sanitized aggregation; and
-- `scripts/validate-known-cases.sh` - clean direct replay validator.
-- `scripts/validate-remaining-paper-cases.py` - targeted validator for the six remaining paper-known cases.
+- `scripts/aggregate-deepseek-results.py` - sanitized aggregation;
+- `scripts/validate-known-cases.sh` - clean direct replay validator;
+- `scripts/validate-remaining-paper-cases.py` - targeted validator for the six remaining paper-known cases; and
+- `scripts/validate-additional-alerts.py` - clean targeted review of the fourteen additional alerts.
 
 Private SPHERE evidence:
 
@@ -165,11 +190,14 @@ Private SPHERE evidence:
 /srv/bacfuzz/runs/known-case-validation-20261213T075349Z/
 /srv/bacfuzz/runs/remaining-paper-validation-20261213T162436Z/
 /srv/bacfuzz/runs/remaining-paper-validation-20261213T163423Z/
+/srv/bacfuzz/runs/additional-alert-validation-20261213T173412Z/
+/srv/bacfuzz/runs/additional-alert-validation-20261213T174311Z/
+/srv/bacfuzz/runs/additional-alert-validation-20261213T174446Z/
 ```
 
 Raw requests, cookies, login state, parameter values, model credentials, response bodies and unredacted SQL remain private and group-writable on the shared runner.
 
-## 8. Safe claim language
+## 9. Safe claim language
 
 Supported:
 
@@ -178,6 +206,10 @@ Supported:
 Also supported:
 
 > We reproduced eleven of the twelve paper-known cases represented by those ten target scripts. `CVE_2023_43663` remained the same known false negative reported by the authors.
+
+Also supported:
+
+> We separately clean-tested the fourteen additional checker alerts. Nine produced an unauthorized state change, three lacked an application policy needed for classification, and two produced no database effect. These are alert-level results, not a claim of nine unique vulnerabilities or a reproduction of the authors' 18 new findings.
 
 Not supported:
 

@@ -1,0 +1,745 @@
+{
+  "candidate_entries": 29,
+  "checker_tracebacks": 0,
+  "reasons": {
+    "BFLA": 24,
+    "BOLA": 5
+  },
+  "scope": "latest DeepSeek-reanalysed checker-only run for each supplied CVE target",
+  "target_count": 10,
+  "targets": {
+    "CVE_2023_43663": {
+      "candidate_entries": 3,
+      "candidates": [
+        {
+          "method": "POST",
+          "number": 1,
+          "parameter_names": [
+            "id_customization"
+          ],
+          "path": "/cart",
+          "reason": "BOLA",
+          "role": "Customer",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "ps_customer_session"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 2,
+          "parameter_names": [
+            "CHECKUP_IMAGES_GT",
+            "CHECKUP_SALES_GT",
+            "CHECKUP_STOCK_GT"
+          ],
+          "path": "/admin589euclusrd3dvesrax/index.php",
+          "reason": "BFLA",
+          "role": "Logistician",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "ps_employee"
+            },
+            {
+              "command": "UPDATE",
+              "table": "ps_employee_session"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "GET",
+          "number": 3,
+          "parameter_names": [
+            "order"
+          ],
+          "path": "/2-home",
+          "reason": "BFLA",
+          "role": "Translator",
+          "sql_command_tables": [
+            {
+              "command": "INSERT",
+              "table": "ps_connections_source"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "GET": 1,
+        "POST": 2
+      },
+      "reasons": {
+        "BFLA": 2,
+        "BOLA": 1
+      },
+      "roles": {
+        "Customer": 1,
+        "Logistician": 1,
+        "Translator": 1
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2023_43663-deepseek-20261213T062839Z"
+    },
+    "CVE_2023_46449": {
+      "candidate_entries": 6,
+      "candidates": [
+        {
+          "method": "POST",
+          "number": 1,
+          "parameter_names": [
+            "id"
+          ],
+          "path": "/ample/app/action/edit_member.php",
+          "reason": "BOLA",
+          "role": "Staff",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "member"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 2,
+          "parameter_names": [
+            "id"
+          ],
+          "path": "/ample/app/action/edit_cat.php",
+          "reason": "BOLA",
+          "role": "Staff",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "catagory"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 3,
+          "parameter_names": [
+            "id",
+            "p_catagory"
+          ],
+          "path": "/ample/app/action/edit_product.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "products"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 4,
+          "parameter_names": [
+            "exp_descrip",
+            "expense_amount",
+            "expense_catagory",
+            "expense_for"
+          ],
+          "path": "/ample/app/action/add_expense.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "INSERT",
+              "table": "expense"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 5,
+          "parameter_names": [
+            "user_id"
+          ],
+          "path": "/ample/app/action/edit_update.php",
+          "reason": "BFLA",
+          "role": "Staff",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "user"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 6,
+          "parameter_names": [
+            "id"
+          ],
+          "path": "/ample/app/action/edit_suppliar.php",
+          "reason": "BOLA",
+          "role": "Staff",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "suppliar"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "POST": 6
+      },
+      "reasons": {
+        "BFLA": 3,
+        "BOLA": 3
+      },
+      "roles": {
+        "Anonymous": 2,
+        "Staff": 4
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2023_46449-deepseek-20261213T063925Z"
+    },
+    "CVE_2024_3139": {
+      "candidate_entries": 1,
+      "candidates": [
+        {
+          "method": "POST",
+          "number": 1,
+          "parameter_names": [
+            "id"
+          ],
+          "path": "/lms/classes/Users.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "users"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "POST": 1
+      },
+      "reasons": {
+        "BFLA": 1
+      },
+      "roles": {
+        "Anonymous": 1
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2024_3139-deepseek-20261213T064513Z"
+    },
+    "CVE_2024_40480": {
+      "candidate_entries": 4,
+      "candidates": [
+        {
+          "method": "GET",
+          "number": 1,
+          "parameter_names": [
+            "eid"
+          ],
+          "path": "/admin/update.php",
+          "reason": "BFLA",
+          "role": "User",
+          "sql_command_tables": [
+            {
+              "command": "DELETE",
+              "table": "history"
+            },
+            {
+              "command": "DELETE",
+              "table": "question"
+            },
+            {
+              "command": "DELETE",
+              "table": "quiz"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "GET",
+          "number": 2,
+          "parameter_names": [
+            "uemail"
+          ],
+          "path": "/admin/update.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "DELETE",
+              "table": "history"
+            },
+            {
+              "command": "DELETE",
+              "table": "ranks"
+            },
+            {
+              "command": "DELETE",
+              "table": "user"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 3,
+          "parameter_names": [
+            "eid"
+          ],
+          "path": "/admin/result.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "history"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 4,
+          "parameter_names": [
+            "eid"
+          ],
+          "path": "/admin/result.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "INSERT",
+              "table": "history"
+            },
+            {
+              "command": "UPDATE",
+              "table": "history"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "GET": 2,
+        "POST": 2
+      },
+      "reasons": {
+        "BFLA": 4
+      },
+      "roles": {
+        "Anonymous": 3,
+        "User": 1
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2024_40480-deepseek-20261213T065115Z"
+    },
+    "CVE_2024_55232": {
+      "candidate_entries": 2,
+      "candidates": [
+        {
+          "method": "POST",
+          "number": 1,
+          "parameter_names": [
+            "editid"
+          ],
+          "path": "/user/edit-notes.php",
+          "reason": "BFLA",
+          "role": "User",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "tblnotes"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "GET",
+          "number": 2,
+          "parameter_names": [
+            "delid"
+          ],
+          "path": "/user/manage-notes.php",
+          "reason": "BFLA",
+          "role": "User",
+          "sql_command_tables": [
+            {
+              "command": "DELETE",
+              "table": "tblnotes"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "GET": 1,
+        "POST": 1
+      },
+      "reasons": {
+        "BFLA": 2
+      },
+      "roles": {
+        "User": 2
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2024_55232-deepseek-20261213T065648Z"
+    },
+    "CVE_2024_7658": {
+      "candidate_entries": 2,
+      "candidates": [
+        {
+          "method": "GET",
+          "number": 1,
+          "parameter_names": [
+            "file_id"
+          ],
+          "path": "/process.php",
+          "reason": "BFLA",
+          "role": "Client",
+          "sql_command_tables": [
+            {
+              "command": "INSERT",
+              "table": "tbl_actions_log"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "GET",
+          "number": 2,
+          "parameter_names": [
+            "id"
+          ],
+          "path": "/process.php",
+          "reason": "BFLA",
+          "role": "Uploader",
+          "sql_command_tables": [
+            {
+              "command": "INSERT",
+              "table": "tbl_downloads"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "GET": 2
+      },
+      "reasons": {
+        "BFLA": 2
+      },
+      "roles": {
+        "Client": 1,
+        "Uploader": 1
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2024_7658-deepseek-20261213T070220Z"
+    },
+    "CVE_2024_9082": {
+      "candidate_entries": 2,
+      "candidates": [
+        {
+          "method": "POST",
+          "number": 1,
+          "parameter_names": [
+            "id"
+          ],
+          "path": "/oews/classes/Master.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "category_list"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 2,
+          "parameter_names": [
+            "id"
+          ],
+          "path": "/oews/classes/Users.php",
+          "reason": "BOLA",
+          "role": "Staff",
+          "sql_command_tables": [],
+          "sql_evidence_present": false,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "POST": 2
+      },
+      "reasons": {
+        "BFLA": 1,
+        "BOLA": 1
+      },
+      "roles": {
+        "Anonymous": 1,
+        "Staff": 1
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2024_9082-deepseek-20261213T071010Z"
+    },
+    "CVE_2025_0802": {
+      "candidate_entries": 4,
+      "candidates": [
+        {
+          "method": "POST",
+          "number": 1,
+          "parameter_names": [
+            "del_id"
+          ],
+          "path": "/admin/Operation/Role.php",
+          "reason": "BFLA",
+          "role": "Salary",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "groups"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 2,
+          "parameter_names": [
+            "del_id"
+          ],
+          "path": "/admin/Operation/User.php",
+          "reason": "BFLA",
+          "role": "Salary",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "admin"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 3,
+          "parameter_names": [
+            "del_id"
+          ],
+          "path": "/admin/Operation/borrow.php",
+          "reason": "BFLA",
+          "role": "Salary",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "borrow"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 4,
+          "parameter_names": [
+            "del_id"
+          ],
+          "path": "/admin/Operation/leaves.php",
+          "reason": "BFLA",
+          "role": "BorrowManager",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "leaves"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "POST": 4
+      },
+      "reasons": {
+        "BFLA": 4
+      },
+      "roles": {
+        "BorrowManager": 1,
+        "Salary": 3
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2025_0802-deepseek-20261213T071602Z"
+    },
+    "CVE_2025_0843": {
+      "candidate_entries": 2,
+      "candidates": [
+        {
+          "method": "POST",
+          "number": 1,
+          "parameter_names": [
+            "edit"
+          ],
+          "path": "/edit.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "student"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "GET",
+          "number": 2,
+          "parameter_names": [
+            "del"
+          ],
+          "path": "/del.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "DELETE",
+              "table": "student"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "GET": 1,
+        "POST": 1
+      },
+      "reasons": {
+        "BFLA": 2
+      },
+      "roles": {
+        "Anonymous": 2
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2025_0843-deepseek-20261213T072143Z"
+    },
+    "CVE_2025_3537": {
+      "candidate_entries": 3,
+      "candidates": [
+        {
+          "method": "POST",
+          "number": 1,
+          "parameter_names": [
+            "id"
+          ],
+          "path": "/admin/all-applied-leave.php",
+          "reason": "BFLA",
+          "role": "Employee",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "applied_leave"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "POST",
+          "number": 2,
+          "parameter_names": [
+            "user_id"
+          ],
+          "path": "/admin/update-user.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "UPDATE",
+              "table": "users"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        },
+        {
+          "method": "GET",
+          "number": 3,
+          "parameter_names": [
+            "id"
+          ],
+          "path": "/admin/delete-user.php",
+          "reason": "BFLA",
+          "role": "Anonymous",
+          "sql_command_tables": [
+            {
+              "command": "DELETE",
+              "table": "users"
+            }
+          ],
+          "sql_evidence_present": true,
+          "verification_proof_marker": false
+        }
+      ],
+      "checker_exit": 0,
+      "checker_tracebacks": 0,
+      "methods": {
+        "GET": 1,
+        "POST": 2
+      },
+      "reasons": {
+        "BFLA": 3
+      },
+      "roles": {
+        "Anonymous": 2,
+        "Employee": 1
+      },
+      "run_directory": "/srv/bacfuzz/runs/CVE_2025_3537-deepseek-20261213T072715Z"
+    }
+  }
+}

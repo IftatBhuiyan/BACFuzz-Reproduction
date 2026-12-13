@@ -45,6 +45,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--max-files", type=int)
     parser.add_argument("--retries", type=int, default=3)
+    parser.add_argument("--output", type=Path)
     return parser.parse_args()
 
 
@@ -231,6 +232,11 @@ def main() -> int:
         "per_target": per_target,
     }
     print(json.dumps(summary, indent=2, sort_keys=True))
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
     if not args.dry_run:
         (run_dir / "summary.json").write_text(
             json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"

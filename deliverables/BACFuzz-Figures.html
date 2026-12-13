@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BACFuzz | Research figures</title>
+<style>body{margin:0;background:#e8edf0}section{display:grid;place-items:center;min-height:100vh}svg{display:block;width:min(100%,148.93vh);height:auto} @media print{@page{size:landscape;margin:0}section{break-after:page;min-height:0}svg{width:100%}}</style></head>
+<body>
+<section id="fig1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" role="img"><title>How we evaluated BACFuzz</title>
+<rect x="0" y="0" width="1400" height="940" fill="white"/>
+<rect x="60" y="45" width="42" height="7" fill="#00766e"/>
+<text x="118" y="56" font-family="Arial" font-size="22" font-weight="bold" text-anchor="start" fill="#00766e">BACFuzz   /   Study design</text>
+<text x="1340" y="56" font-family="Arial" font-size="21" font-weight="bold" text-anchor="end" fill="#425970">FIG.  01</text>
+<text x="58" y="134" font-family="Georgia" font-size="56" font-weight="bold" text-anchor="start" fill="#152e47">How we evaluated BACFuzz</text>
+<text x="60" y="185" font-family="Arial" font-size="27" font-weight="normal" text-anchor="start" fill="#425970">We tested ten CVE-specific targets from the authors’ software package on SPHERE.</text>
+<rect x="60" y="218" width="1280" height="2" fill="#152e47"/>
+<rect x="81" y="283" width="3" height="151" fill="#8cbeb9"/>
+<circle cx="82.5" cy="282" r="22" fill="#00766e"/><text x="82" y="290" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">1</text>
+<text x="132" y="291" font-family="Arial" font-size="31" font-weight="bold" text-anchor="start" fill="#152e47">Collection</text>
+<text x="132" y="332" font-family="Arial" font-size="24" font-weight="bold" text-anchor="start" fill="#00766e">2,341 requests</text>
+<text x="615" y="291" font-family="Arial" font-size="26" font-weight="normal" text-anchor="start" fill="#425970">MainDriver recorded web requests by user role.</text>
+<text x="615" y="332" font-family="Arial" font-size="26" font-weight="normal" text-anchor="start" fill="#425970">Each target had its own parameter dictionary.</text>
+<rect x="116" y="371" width="1224" height="1" fill="#cdd8de"/>
+<rect x="81" y="434" width="3" height="151" fill="#8cbeb9"/>
+<circle cx="82.5" cy="433" r="22" fill="#00766e"/><text x="82" y="441" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">2</text>
+<text x="132" y="442" font-family="Arial" font-size="31" font-weight="bold" text-anchor="start" fill="#152e47">Parameter analysis</text>
+<text x="132" y="483" font-family="Arial" font-size="24" font-weight="bold" text-anchor="start" fill="#00766e">1,776 eligible requests</text>
+<text x="615" y="442" font-family="Arial" font-size="26" font-weight="normal" text-anchor="start" fill="#425970">DeepSeek identified fields that could refer to a record,</text>
+<text x="615" y="483" font-family="Arial" font-size="26" font-weight="normal" text-anchor="start" fill="#425970">such as a document or an account.</text>
+<rect x="116" y="522" width="1224" height="1" fill="#cdd8de"/>
+<rect x="81" y="585" width="3" height="151" fill="#8cbeb9"/>
+<circle cx="82.5" cy="584" r="22" fill="#00766e"/><text x="82" y="592" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">3</text>
+<text x="132" y="593" font-family="Arial" font-size="31" font-weight="bold" text-anchor="start" fill="#152e47">Automated checks</text>
+<text x="132" y="634" font-family="Arial" font-size="24" font-weight="bold" text-anchor="start" fill="#00766e">29 alerts</text>
+<text x="615" y="593" font-family="Arial" font-size="26" font-weight="normal" text-anchor="start" fill="#425970">ActiveChecker flagged possible access to restricted</text>
+<text x="615" y="634" font-family="Arial" font-size="26" font-weight="normal" text-anchor="start" fill="#425970">functions or individual records.</text>
+<rect x="116" y="673" width="1224" height="1" fill="#cdd8de"/>
+<circle cx="82.5" cy="735" r="22" fill="#00766e"/><text x="82" y="743" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">4</text>
+<text x="132" y="744" font-family="Arial" font-size="31" font-weight="bold" text-anchor="start" fill="#152e47">Verification</text>
+<text x="132" y="785" font-family="Arial" font-size="24" font-weight="bold" text-anchor="start" fill="#00766e">4 cases with observed changes</text>
+<text x="615" y="744" font-family="Arial" font-size="26" font-weight="normal" text-anchor="start" fill="#425970">We compared database records before and after each</text>
+<text x="615" y="785" font-family="Arial" font-size="26" font-weight="normal" text-anchor="start" fill="#425970">of ten tests and checked the intended permissions.</text>
+<rect x="60" y="844" width="1280" height="2" fill="#152e47"/>
+<text x="60" y="895" font-family="Arial" font-size="23" font-weight="normal" text-anchor="start" fill="#425970">The camera-ready study evaluated 20 applications. Our results cover the ten supplied CVE targets.</text>
+</svg></section>
+<section id="fig2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" role="img"><title>Requests with possible record identifiers</title>
+<rect x="0" y="0" width="1400" height="940" fill="white"/>
+<rect x="60" y="45" width="42" height="7" fill="#00766e"/>
+<text x="118" y="56" font-family="Arial" font-size="22" font-weight="bold" text-anchor="start" fill="#00766e">BACFuzz   /   Parameter analysis</text>
+<text x="1340" y="56" font-family="Arial" font-size="21" font-weight="bold" text-anchor="end" fill="#425970">FIG.  02</text>
+<text x="58" y="134" font-family="Georgia" font-size="56" font-weight="bold" text-anchor="start" fill="#152e47">Requests with possible record identifiers</text>
+<text x="60" y="185" font-family="Arial" font-size="27" font-weight="normal" text-anchor="start" fill="#425970">DeepSeek flagged at least one field in 139 of the 1,776 requests it analyzed (7.8%).</text>
+<rect x="60" y="218" width="1280" height="2" fill="#152e47"/>
+<text x="60" y="268" font-family="Arial" font-size="22" font-weight="bold" text-anchor="start" fill="#425970">Target</text>
+<text x="381" y="268" font-family="Arial" font-size="22" font-weight="bold" text-anchor="start" fill="#425970">Number of flagged requests</text>
+<text x="1338" y="268" font-family="Arial" font-size="22" font-weight="bold" text-anchor="end" fill="#425970">Count</text>
+<rect x="60" y="286" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="323" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2023-43663</text>
+<rect x="381" y="302" width="832" height="21" fill="#00766e"/>
+<text x="1338" y="323" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">64</text>
+<rect x="60" y="340" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="377" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-7658</text>
+<rect x="381" y="356" width="390" height="21" fill="#00766e"/>
+<text x="1338" y="377" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">30</text>
+<rect x="60" y="394" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="431" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-9082</text>
+<rect x="381" y="410" width="156" height="21" fill="#00766e"/>
+<text x="1338" y="431" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">12</text>
+<rect x="60" y="448" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="485" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-55232</text>
+<rect x="381" y="464" width="117" height="21" fill="#00766e"/>
+<text x="1338" y="485" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">9</text>
+<rect x="60" y="502" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="539" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2025-0843</text>
+<rect x="381" y="518" width="104" height="21" fill="#00766e"/>
+<text x="1338" y="539" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">8</text>
+<rect x="60" y="556" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="593" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2025-0802</text>
+<rect x="381" y="572" width="78" height="21" fill="#00766e"/>
+<text x="1338" y="593" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">6</text>
+<rect x="60" y="610" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="647" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-3139</text>
+<rect x="381" y="626" width="65" height="21" fill="#00766e"/>
+<text x="1338" y="647" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">5</text>
+<rect x="60" y="664" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="701" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-40480</text>
+<rect x="381" y="680" width="39" height="21" fill="#00766e"/>
+<text x="1338" y="701" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">3</text>
+<rect x="60" y="718" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="755" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2023-46449</text>
+<rect x="381" y="734" width="26" height="21" fill="#00766e"/>
+<text x="1338" y="755" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">2</text>
+<rect x="60" y="772" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="809" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2025-3537</text>
+<rect x="381" y="788" width="0" height="21" fill="#00766e"/>
+<text x="1338" y="809" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">0</text>
+<rect x="60" y="844" width="1280" height="2" fill="#152e47"/>
+<text x="60" y="895" font-family="Arial" font-size="23" font-weight="normal" text-anchor="start" fill="#425970">The 139 requests contained 264 flagged fields. Counts reflect the size and content of each target’s request collection.</text>
+</svg></section>
+<section id="fig3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" role="img"><title>Access-control alerts by target</title>
+<rect x="0" y="0" width="1400" height="940" fill="white"/>
+<rect x="60" y="45" width="42" height="7" fill="#00766e"/>
+<text x="118" y="56" font-family="Arial" font-size="22" font-weight="bold" text-anchor="start" fill="#00766e">BACFuzz   /   Checker results</text>
+<text x="1340" y="56" font-family="Arial" font-size="21" font-weight="bold" text-anchor="end" fill="#425970">FIG.  03</text>
+<text x="58" y="134" font-family="Georgia" font-size="56" font-weight="bold" text-anchor="start" fill="#152e47">Access-control alerts by target</text>
+<text x="60" y="185" font-family="Arial" font-size="27" font-weight="normal" text-anchor="start" fill="#425970">The checker reported 29 alerts across ten five-minute runs. We reviewed each alert separately.</text>
+<rect x="60" y="218" width="1280" height="2" fill="#152e47"/>
+<text x="60" y="268" font-family="Arial" font-size="22" font-weight="bold" text-anchor="start" fill="#425970">Target</text>
+<rect x="381" y="250" width="23" height="20" fill="#244e80"/>
+<text x="418" y="268" font-family="Arial" font-size="22" font-weight="bold" text-anchor="start" fill="#152e47">Function-level (BFLA)</text>
+<rect x="792" y="250" width="23" height="20" fill="#00766e"/>
+<text x="829" y="268" font-family="Arial" font-size="22" font-weight="bold" text-anchor="start" fill="#152e47">Object-level (BOLA)</text>
+<text x="1338" y="268" font-family="Arial" font-size="22" font-weight="bold" text-anchor="end" fill="#425970">Total</text>
+<rect x="60" y="286" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="323" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2023-46449</text>
+<rect x="381" y="294" width="414" height="33" fill="#244e80"/>
+<text x="588" y="319" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">3</text>
+<rect x="795" y="294" width="414" height="33" fill="#00766e"/>
+<text x="1002" y="319" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">3</text>
+<text x="1338" y="323" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">6</text>
+<rect x="60" y="340" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="377" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-40480</text>
+<rect x="381" y="348" width="552" height="33" fill="#244e80"/>
+<text x="657" y="373" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">4</text>
+<text x="1338" y="377" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">4</text>
+<rect x="60" y="394" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="431" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2025-0802</text>
+<rect x="381" y="402" width="552" height="33" fill="#244e80"/>
+<text x="657" y="427" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">4</text>
+<text x="1338" y="431" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">4</text>
+<rect x="60" y="448" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="485" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2023-43663</text>
+<rect x="381" y="456" width="276" height="33" fill="#244e80"/>
+<text x="519" y="481" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">2</text>
+<rect x="657" y="456" width="138" height="33" fill="#00766e"/>
+<text x="726" y="481" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">1</text>
+<text x="1338" y="485" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">3</text>
+<rect x="60" y="502" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="539" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2025-3537</text>
+<rect x="381" y="510" width="414" height="33" fill="#244e80"/>
+<text x="588" y="535" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">3</text>
+<text x="1338" y="539" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">3</text>
+<rect x="60" y="556" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="593" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-55232</text>
+<rect x="381" y="564" width="276" height="33" fill="#244e80"/>
+<text x="519" y="589" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">2</text>
+<text x="1338" y="593" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">2</text>
+<rect x="60" y="610" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="647" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-7658</text>
+<rect x="381" y="618" width="276" height="33" fill="#244e80"/>
+<text x="519" y="643" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">2</text>
+<text x="1338" y="647" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">2</text>
+<rect x="60" y="664" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="701" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-9082</text>
+<rect x="381" y="672" width="138" height="33" fill="#244e80"/>
+<text x="450" y="697" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">1</text>
+<rect x="519" y="672" width="138" height="33" fill="#00766e"/>
+<text x="588" y="697" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">1</text>
+<text x="1338" y="701" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">2</text>
+<rect x="60" y="718" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="755" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2025-0843</text>
+<rect x="381" y="726" width="276" height="33" fill="#244e80"/>
+<text x="519" y="751" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">2</text>
+<text x="1338" y="755" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">2</text>
+<rect x="60" y="772" width="1280" height="1" fill="#cdd8de"/>
+<text x="60" y="809" font-family="Arial" font-size="25" font-weight="normal" text-anchor="start" fill="#152e47">CVE-2024-3139</text>
+<rect x="381" y="780" width="138" height="33" fill="#244e80"/>
+<text x="450" y="805" font-family="Arial" font-size="23" font-weight="bold" text-anchor="middle" fill="white">1</text>
+<text x="1338" y="809" font-family="Arial" font-size="26" font-weight="bold" text-anchor="end" fill="#152e47">1</text>
+<rect x="60" y="844" width="1280" height="2" fill="#152e47"/>
+<text x="60" y="895" font-family="Arial" font-size="23" font-weight="normal" text-anchor="start" fill="#425970">24 alerts were function-level and 5 were object-level. Three paper-known BOLA cases were confirmed by targeted replays.</text>
+</svg></section>
+<section id="fig4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" role="img"><title>What the 29 alerts showed</title>
+<rect x="0" y="0" width="1400" height="940" fill="white"/>
+<rect x="60" y="45" width="42" height="7" fill="#00766e"/>
+<text x="118" y="56" font-family="Arial" font-size="22" font-weight="bold" text-anchor="start" fill="#00766e">BACFuzz   /   Evidence review</text>
+<text x="1340" y="56" font-family="Arial" font-size="21" font-weight="bold" text-anchor="end" fill="#425970">FIG.  04</text>
+<text x="58" y="134" font-family="Georgia" font-size="56" font-weight="bold" text-anchor="start" fill="#152e47">What the 29 alerts showed</text>
+<text x="60" y="185" font-family="Arial" font-size="27" font-weight="normal" text-anchor="start" fill="#425970">Ten cases had clean role or ownership evidence and an observed protected effect.</text>
+<rect x="60" y="218" width="1280" height="2" fill="#152e47"/>
+<rect x="60" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="104.25" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="148.5" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="192.75" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="237" y="266" width="40" height="60" fill="#244e80"/>
+<rect x="281.25" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="325.5" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="369.75" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="414" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="458.25" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="502.5" y="266" width="40" height="60" fill="#00766e"/>
+<rect x="546.75" y="266" width="40" height="60" fill="#425970"/>
+<rect x="591" y="266" width="40" height="60" fill="#425970"/>
+<rect x="635.25" y="266" width="40" height="60" fill="#425970"/>
+<rect x="679.5" y="266" width="40" height="60" fill="#425970"/>
+<rect x="723.75" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="768" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="812.25" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="856.5" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="900.75" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="945" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="989.25" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="1033.5" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="1077.75" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="1122" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="1166.25" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="1210.5" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="1254.75" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="1299" y="266" width="40" height="60" fill="#8192a0"/>
+<rect x="60" y="360" width="1280" height="1" fill="#cdd8de"/>
+<rect x="60" y="390" width="19" height="23" fill="#00766e"/>
+<text x="132" y="413" font-family="Arial" font-size="31" font-weight="bold" text-anchor="end" fill="#152e47">10</text>
+<text x="164" y="413" font-family="Arial" font-size="25" font-weight="bold" text-anchor="start" fill="#152e47">Verified by comparison</text>
+<text x="535" y="413" font-family="Arial" font-size="24" font-weight="normal" text-anchor="start" fill="#425970">Seven function-level and three object-level cases were reproduced.</text>
+<rect x="60" y="451" width="1280" height="1" fill="#cdd8de"/>
+<rect x="60" y="481" width="19" height="23" fill="#244e80"/>
+<text x="132" y="504" font-family="Arial" font-size="31" font-weight="bold" text-anchor="end" fill="#152e47">1</text>
+<text x="164" y="504" font-family="Arial" font-size="25" font-weight="bold" text-anchor="start" fill="#152e47">Prior evidence only</text>
+<text x="535" y="504" font-family="Arial" font-size="24" font-weight="normal" text-anchor="start" fill="#425970">We reviewed permissions and SQL without a fresh comparison.</text>
+<rect x="60" y="542" width="1280" height="1" fill="#cdd8de"/>
+<rect x="60" y="572" width="19" height="23" fill="#425970"/>
+<text x="132" y="595" font-family="Arial" font-size="31" font-weight="bold" text-anchor="end" fill="#152e47">4</text>
+<text x="164" y="595" font-family="Arial" font-size="25" font-weight="bold" text-anchor="start" fill="#152e47">Likely incidental activity</text>
+<text x="535" y="595" font-family="Arial" font-size="24" font-weight="normal" text-anchor="start" fill="#425970">The database activity appeared related to sessions or logs.</text>
+<rect x="60" y="633" width="1280" height="1" fill="#cdd8de"/>
+<rect x="60" y="663" width="19" height="23" fill="#8192a0"/>
+<text x="132" y="686" font-family="Arial" font-size="31" font-weight="bold" text-anchor="end" fill="#152e47">14</text>
+<text x="164" y="686" font-family="Arial" font-size="25" font-weight="bold" text-anchor="start" fill="#152e47">Other unconfirmed alerts</text>
+<text x="535" y="686" font-family="Arial" font-size="24" font-weight="normal" text-anchor="start" fill="#425970">The available evidence was insufficient to verify a violation.</text>
+<rect x="60" y="844" width="1280" height="2" fill="#152e47"/>
+<text x="60" y="895" font-family="Arial" font-size="23" font-weight="normal" text-anchor="start" fill="#425970">Each mark represents one alert. Ten cases were cleanly reproduced and one has prior permission-aware evidence.</text>
+</svg></section>
+</body></html>
+

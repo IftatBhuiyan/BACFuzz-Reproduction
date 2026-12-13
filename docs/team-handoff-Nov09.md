@@ -30,7 +30,7 @@ The bounded artifact reproduction is experimentally complete:
 - all ten updated checker runs exited 0 with zero tracebacks;
 - the recaps contain 29 reviewed alerts: 24 BFLA labels and 5 BOLA labels;
 - every alert has a permission/effect disposition;
-- four paper-known BFLA cases have clean unauthorized before/after proof; and
+- ten paper-known cases have clean role or ownership evidence and an observed protected effect; and
 - the selected `CVE_2025_0802` case retains its earlier permission-aware SQL validation.
 
 Start with [the December 13 completion record](experiment-Dec13-deepseek-completion.md). The public evidence files are:
@@ -38,6 +38,7 @@ Start with [the December 13 completion record](experiment-Dec13-deepseek-complet
 - [updated checker aggregate](../evidence/deepseek-checker-Dec13-summary.json);
 - [candidate-by-candidate review](../evidence/deepseek-candidate-review-Dec13.json); and
 - [clean before/after summary](../evidence/known-case-validation-Dec13-summary.json).
+- [remaining paper-case validation](../evidence/remaining-paper-validation-Dec13-summary.json).
 
 ## Access the shared runner
 
@@ -52,6 +53,8 @@ Current private evidence:
 /srv/bacfuzz/runs/deepseek-reanalysis-20261213T061002Z/
 /srv/bacfuzz/runs/deepseek-checkers-20261213T062828Z/
 /srv/bacfuzz/runs/known-case-validation-20261213T075349Z/
+/srv/bacfuzz/runs/remaining-paper-validation-20261213T162436Z/
+/srv/bacfuzz/runs/remaining-paper-validation-20261213T163423Z/
 ```
 
 The checkout and run root are owned by the shared `bacfuzz` group. Iftat, Arian and Taamim should have read/write access. The primary `CVE_2025_0802` target was restored and returned HTTP 200 after the last run.
@@ -66,4 +69,4 @@ The camera-ready comparison is based on the author-supplied November 9 manuscrip
 
 The separate SMF target cannot be initialized from the pinned artifact because its Compose definition references the absent `WUT/_resources/db.sql`. Do not substitute an unverified database and describe the case as reproduced. This is the only artifact blocker carried into the final experimental record.
 
-No additional CVE-script execution is pending. Ownership-specific validation of the remaining BOLA candidates, reconstruction of a trustworthy SMF fixture, or longer repeated campaigns would be scope expansion rather than unfinished bounded execution.
+No additional represented paper-case validation is pending. Validation of additional alerts, reconstruction of a trustworthy SMF fixture, or longer repeated campaigns would be scope expansion rather than unfinished bounded execution.

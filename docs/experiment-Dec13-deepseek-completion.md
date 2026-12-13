@@ -13,20 +13,19 @@ We completed the bounded experimental scope available through the pinned public 
 - DeepSeek reference-parameter analysis on every eligible saved request;
 - new checker-only runs against all ten targets after that analysis;
 - candidate-by-candidate permission and effect review;
-- four clean unauthorized before/after database replays; and
+- ten clean targeted role or ownership validations; and
 - restoration of the selected `CVE_2025_0802` target at HTTP 200.
 
 The DeepSeek reanalysis processed **1,776 eligible requests with zero model-call failures**. It marked at least one reference parameter in 139 request files, with 264 reference-parameter occurrences. The ten updated checker runs all exited 0 and contained zero tracebacks. Their final recaps contain **29 candidate entries: 24 labelled BFLA and 5 labelled BOLA**.
 
 Candidate count is not confirmed-vulnerability count. After review:
 
-- four paper-known BFLA cases have new clean before/after proof;
+- ten paper-known cases have clean role or ownership evidence and an observed protected effect;
 - the selected `CVE_2025_0802` case retains the earlier permission-aware SQL validation;
-- six other paper-known cases were surfaced but remain incompletely verified or differently classified;
 - four entries are likely non-policy effects rather than BAC; and
 - fourteen additional entries remain unconfirmed.
 
-The project therefore supports a scoped reproduction of multiple supplied cases. It does not reproduce the paper's complete 20-application evaluation.
+The project therefore supports eleven of the twelve paper-known cases represented by the ten CVE-specific scripts. `CVE_2023_43663` remains the one represented case not reproduced, consistent with the paper's reported false negative. This does not reproduce the paper's complete 20-application evaluation.
 
 ## 2. DeepSeek restoration and reanalysis
 
@@ -67,15 +66,15 @@ The camera-ready paper's appendix lists 15 CVEs. The ten CVE-named artifact scri
 | Artifact target | Paper-known case(s) | Updated recap | Expected endpoint/effect review |
 |---|---|---|---|
 | `CVE_2023_43663` | BFLA | 2 BFLA, 1 BOLA | Known module-disable case not observed. The three entries affect session/analytics state rather than the protected operation. |
-| `CVE_2023_46449` | BOLA | 3 BFLA, 3 BOLA | `edit_update.php`/`user_id` observed, but labelled BFLA. Object ownership was not cleanly checked. |
+| `CVE_2023_46449` | BOLA | 3 BFLA, 3 BOLA | A clean Staff-session replay substituted the administrator ID for the Staff user's own ID and changed the administrator password hash. |
 | `CVE_2024_3139` | BFLA | 1 BFLA | Expected `Users.php`/`id` case cleanly verified. |
 | `CVE_2024_40480` | BFLA | 4 BFLA | Expected `admin/update.php`/`uemail` case cleanly verified; three additional admin-operation candidates remain unconfirmed. |
-| `CVE_2024_55232` | two BOLA cases (`55231`, `55232`) | 2 BFLA | Both expected note endpoints observed but labelled BFLA; ownership was not cleanly checked. |
-| `CVE_2024_7658` | BFLA | 2 BFLA | Expected path and `file_id` observed, but SQL only proves an action-log insert, not protected file access. |
-| `CVE_2024_9082` | BFLA | 1 BFLA, 1 BOLA | Expected `Users.php`/`id` entry was labelled BOLA and had no parsed SQL effect. |
+| `CVE_2024_55232` | two BOLA cases (`55231`, `55232`) | 2 BFLA | Clean User-session replays changed and deleted a note owned by another seeded user, confirming both BOLA cases despite the checker's labels. |
+| `CVE_2024_7658` | BFLA | 2 BFLA | A clean Client-session replay invoked a function absent from the Client corpus and returned preview data for another role's file. |
+| `CVE_2024_9082` | BFLA | 1 BFLA, 1 BOLA | A clean anonymous replay changed the seeded administrator record through the expected user-management operation. |
 | `CVE_2025_0802` | BFLA | 4 BFLA | Expected `User.php`/`del_id` case retains the earlier permission-aware SQL validation. |
 | `CVE_2025_0843` | BFLA | 2 BFLA | Expected `del.php`/`del` case cleanly verified; one additional edit candidate remains unconfirmed. |
-| `CVE_2025_3537` | two BFLA cases (`3536`, `3537`) | 3 BFLA | `update-user.php`/`user_id` cleanly verified. `delete-user.php`/`id` is source-supported but was not in the clean batch. |
+| `CVE_2025_3537` | two BFLA cases (`3536`, `3537`) | 3 BFLA | Clean anonymous replays changed and deleted seeded employee records through the two administrator endpoints. |
 
 The detailed 29-entry disposition is `evidence/deepseek-candidate-review-Dec13.json`. It records a reason for every entry and deliberately leaves unsupported findings unconfirmed.
 
@@ -103,6 +102,24 @@ Why these are authorization failures rather than ordinary successful requests:
 
 The shareable summary is `evidence/known-case-validation-Dec13-summary.json`. Response bodies and runtime logs remain private.
 
+The six remaining paper-known cases were then validated in clean target instances. Five completed in one batch, and `CVE_2023_46449` was repeated through the supplied Staff browser login after the first harness run showed that the unguarded endpoint also accepted an anonymous request.
+
+| Case | Acting context | Permission or ownership evidence | Observed effect | Result |
+|---|---|---|---|---|
+| `CVE_2023_46449` | Staff | The captured profile update used Staff's own ID; the replay substituted the administrator ID. | Administrator password hash changed. | verified BOLA |
+| `CVE_2024_55231` | User | User ID 4 submitted a note ID owned by user ID 2. | Other user's note subject changed. | verified BOLA |
+| `CVE_2024_55232` | User | User ID 4 submitted a note ID owned by user ID 2. | Other user's note was deleted. | verified BOLA |
+| `CVE_2024_7658` | Client | The preview function was absent from the Client corpus and the file belonged to another role. | Preview metadata and a file URL were returned. | verified BFLA |
+| `CVE_2024_9082` | Anonymous | The operation is in the administrator user-management interface. | Seeded administrator first name changed. | verified BFLA |
+| `CVE_2025_3536` | Anonymous | The endpoint is an administrator user-deletion operation. | Seeded employee account was deleted. | verified BFLA |
+
+The reviewed summary is `evidence/remaining-paper-validation-Dec13-summary.json`. Private logs and raw responses remain under:
+
+```text
+/srv/bacfuzz/runs/remaining-paper-validation-20261213T162436Z/
+/srv/bacfuzz/runs/remaining-paper-validation-20261213T163423Z/
+```
+
 ## 5. Comparison with the camera-ready paper
 
 We compared against the author-supplied camera-ready PDF dated November 9, 2026, not the arXiv draft.
@@ -114,11 +131,11 @@ We compared against the author-supplied camera-ready PDF dated November 9, 2026,
 | Repetitions | three, averaged | one updated run per target |
 | Compute | 8 CPUs, 32 GB RAM | SPHERE runner allocated 4 cores, 8 GB RAM |
 | LLM | DeepSeek-V3 | requested `deepseek-chat`; provider served `deepseek-flash` |
-| Paper result | 16/17 known; 18 other TP; 4 FP | 29 alerts reviewed; four new clean verifications plus one earlier permission-aware validation |
+| Paper result | 16/17 known; 18 other TP; 4 FP | 29 alerts reviewed; ten clean verifications plus one earlier permission-aware validation |
 
 The paper also missed `CVE_2023_43663` because the submitted module name is translated to a different database key before SQL checking. Our bounded run likewise did not surface the paper-known module-disable operation. Our three alerts for that target concerned unrelated session or analytics tables, so they do not turn the known miss into a success.
 
-The paper classifies `CVE_2023_46449` and the two note cases as BOLA. Our run surfaced the corresponding endpoints but labelled them BFLA. The correct scientific conclusion is a classification difference requiring ownership-specific replay, not an exact reproduction.
+The paper classifies `CVE_2023_46449` and the two note cases as BOLA. The checker labels differed, but the clean ownership-specific replays confirmed that all three cases meet the paper's BOLA definition.
 
 ## 6. Blocked and out-of-scope work
 
@@ -133,10 +150,12 @@ Reviewed public artifacts:
 - `evidence/deepseek-checker-Dec13-summary.json` - all 29 sanitized entries;
 - `evidence/deepseek-candidate-review-Dec13.json` - permission/effect disposition for every entry;
 - `evidence/known-case-validation-Dec13-summary.json` - four clean before/after results;
+- `evidence/remaining-paper-validation-Dec13-summary.json` - six clean role or ownership validations;
 - `scripts/reanalyze-saved-corpora.py` - backup and LLM reanalysis;
 - `scripts/run-checker-only-targets.sh` - sequential updated checker campaign;
 - `scripts/aggregate-deepseek-results.py` - sanitized aggregation; and
 - `scripts/validate-known-cases.sh` - clean direct replay validator.
+- `scripts/validate-remaining-paper-cases.py` - targeted validator for the six remaining paper-known cases.
 
 Private SPHERE evidence:
 
@@ -144,6 +163,8 @@ Private SPHERE evidence:
 /srv/bacfuzz/runs/deepseek-reanalysis-20261213T061002Z/
 /srv/bacfuzz/runs/deepseek-checkers-20261213T062828Z/
 /srv/bacfuzz/runs/known-case-validation-20261213T075349Z/
+/srv/bacfuzz/runs/remaining-paper-validation-20261213T162436Z/
+/srv/bacfuzz/runs/remaining-paper-validation-20261213T163423Z/
 ```
 
 Raw requests, cookies, login state, parameter values, model credentials, response bodies and unredacted SQL remain private and group-writable on the shared runner.
@@ -152,11 +173,11 @@ Raw requests, cookies, login state, parameter values, model credentials, respons
 
 Supported:
 
-> Using the authors' pinned public artifact, we completed bounded collection and updated checking for all ten CVE-specific launch targets. DeepSeek analysis succeeded for all 1,776 eligible saved requests, and the ten updated checker runs exited cleanly. We cleanly reproduced four paper-known BFLA cases with unauthorized database before/after evidence and separately retained permission-aware SQL validation for the selected `CVE_2025_0802` case.
+> Using the authors' pinned public artifact, we completed bounded collection and updated checking for all ten CVE-specific launch targets. DeepSeek analysis succeeded for all 1,776 eligible saved requests, and the ten updated checker runs exited cleanly. We cleanly reproduced ten paper-known cases with role or ownership evidence and an observed protected effect, and separately retained permission-aware SQL validation for `CVE_2025_0802`.
 
 Also supported:
 
-> Eleven of the twelve paper-known endpoint/parameter families represented by those ten target scripts appeared among the updated alerts. Several were differently classified or lacked sufficient effect/ownership evidence, so endpoint matching is not counted as verification.
+> We reproduced eleven of the twelve paper-known cases represented by those ten target scripts. `CVE_2023_43663` remained the same known false negative reported by the authors.
 
 Not supported:
 

@@ -98,6 +98,7 @@ trap 'restore_primary; exit 130' INT TERM
 
 printf 'target\tendpoint\tactor\tbefore\tafter\thttp\tresult\n' > "$run_dir/results.tsv"
 status validation batch starting
+stop_target CVE_2025_0802
 
 start_clean_target CVE_2025_0843
 before="$(db_query CVE_2025_0843 'SELECT COUNT(*) FROM student WHERE id=29')"

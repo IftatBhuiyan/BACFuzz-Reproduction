@@ -100,7 +100,7 @@ def validate_46449() -> list[dict[str, object]]:
     )
     after_expense = int(BASE.database_query(target, "SELECT COUNT(*) FROM expense"))
     marker_count = int(
-        BASE.database_query(target, f"SELECT COUNT(*) FROM expense WHERE exp_descrip='{expense_marker}'")
+        BASE.database_query(target, f"SELECT COUNT(*) FROM expense WHERE ex_description='{expense_marker}'")
     )
     expense_verified = after_expense == before_expense + 1 and marker_count == 1
     results.append(
@@ -384,13 +384,19 @@ def main() -> int:
     try:
         for index, (target, validator) in enumerate(TARGET_VALIDATORS, start=1):
             try:
+                for cleanup_target, _ in TARGET_VALIDATORS:
+                    BASE.stop_target(cleanup_target)
+                BASE.stop_target("CVE_2025_0802")
+                active_target = None
                 active_target = BASE.start_clean_target(
                     target,
-                    active_target,
+                    None,
                     run_dir / f"{index:02d}-{target}-target.log",
                 )
                 target_results = validator()
             except Exception as error:
+                BASE.stop_target(target)
+                active_target = None
                 target_results = [
                     result_record(
                         target,

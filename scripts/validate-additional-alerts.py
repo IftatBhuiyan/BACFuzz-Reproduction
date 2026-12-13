@@ -18,6 +18,14 @@ if SPEC is None or SPEC.loader is None:
 BASE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(BASE)
 
+BASE.TARGET_URLS.update(
+    {
+        "CVE_2024_40480": "http://localhost:8088/",
+        "CVE_2025_0802": "http://localhost:8088/",
+        "CVE_2025_0843": "http://localhost:8088/login.php",
+    }
+)
+
 
 def result_record(target: str, number: int, **fields: object) -> dict[str, object]:
     return {"target": target, "candidate_number": number, **fields}

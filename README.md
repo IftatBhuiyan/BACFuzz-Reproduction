@@ -14,6 +14,7 @@ We reproduce selected experiments from [websecfuzz/BACFuzz](https://github.com/w
 - [December 12 multi-target campaigns, results and limits](docs/experiment-Dec12-multi-target.md)
 - [December 12 complete CVE-artifact campaign](docs/experiment-Dec12-complete-cve-artifact.md)
 - [December 13 DeepSeek completion, clean verification and paper comparison](docs/experiment-Dec13-deepseek-completion.md)
+- [Experimental conditions compared with the camera-ready study](docs/experimental-conditions-comparison.md)
 - [Poster-ready research figures](deliverables/BACFuzz-Figures.html)
 - [Run a fresh bounded checker experiment on SPHERE](docs/run-fresh-checker.md)
 - [Post-midterm reproducibility notebook](notebooks/BACFuzz-post-midterm-reproduction.ipynb)

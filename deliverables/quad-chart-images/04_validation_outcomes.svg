@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#102A43" flood-opacity="0.12"/></filter>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#147DCC"/></marker>
+</defs>
+<rect width="1800" height="1200" fill="#F7FAFC"/>
+<rect x="0" y="0" width="1800" height="18" fill="#18A4E0"/>
+<text x="90" y="92" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700" fill="#102A43" text-anchor="start">What the 29 alerts actually mean</text>
+<text x="90" y="142" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="400" fill="#627D98" text-anchor="start">Candidate review after permission, source, SQL-effect, and clean-replay checks</text>
+<rect x="90" y="250" width="223.44827586206895" height="92" rx="0" fill="#16A394" stroke="#16A394" stroke-width="2"/>
+<text x="201.72413793103448" y="307" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="313.44827586206895" y="250" width="55.86206896551724" height="92" rx="0" fill="#147DCC" stroke="#147DCC" stroke-width="2"/>
+<rect x="369.31034482758616" y="250" width="335.17241379310343" height="92" rx="0" fill="#E59B24" stroke="#E59B24" stroke-width="2"/>
+<text x="536.8965517241379" y="307" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="704.4827586206895" y="250" width="223.44827586206895" height="92" rx="0" fill="#D9534F" stroke="#D9534F" stroke-width="2"/>
+<text x="816.206896551724" y="307" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="927.9310344827585" y="250" width="782.0689655172414" height="92" rx="0" fill="#7656B6" stroke="#7656B6" stroke-width="2"/>
+<text x="1318.965517241379" y="307" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="700" fill="#FFFFFF" text-anchor="middle">14</text>
+<text x="90" y="380" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#102A43" text-anchor="start">29 reviewed alerts</text>
+<text x="1710" y="380" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#16A394" text-anchor="end">Only 4 have new clean before/after proof</text>
+<rect x="90" y="455" width="500" height="190" rx="22" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<rect x="90" y="455" width="14" height="190" rx="7" fill="#16A394"/>
+<text x="132" y="515" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="700" fill="#16A394" text-anchor="start">4</text>
+<text x="202" y="513" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102A43" text-anchor="start">Clean verified</text>
+<text x="132" y="567" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#627D98" text-anchor="start">Unauthorized request changed protected database state</text>
+<rect x="650" y="455" width="500" height="190" rx="22" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<rect x="650" y="455" width="14" height="190" rx="7" fill="#147DCC"/>
+<text x="692" y="515" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="700" fill="#147DCC" text-anchor="start">1</text>
+<text x="762" y="513" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102A43" text-anchor="start">Earlier validated</text>
+<text x="692" y="567" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#627D98" text-anchor="start">CVE-2025-0802: permission-aware SQL evidence</text>
+<rect x="1210" y="455" width="500" height="190" rx="22" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1210" y="455" width="14" height="190" rx="7" fill="#E59B24"/>
+<text x="1252" y="515" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="700" fill="#E59B24" text-anchor="start">6</text>
+<text x="1322" y="513" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102A43" text-anchor="start">Known case, incomplete</text>
+<text x="1252" y="567" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#627D98" text-anchor="start">Endpoint observed; ownership, type, or effect still incomplete</text>
+<rect x="370" y="705" width="500" height="190" rx="22" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<rect x="370" y="705" width="14" height="190" rx="7" fill="#D9534F"/>
+<text x="412" y="765" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="700" fill="#D9534F" text-anchor="start">4</text>
+<text x="482" y="763" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102A43" text-anchor="start">Likely non-policy effect</text>
+<text x="412" y="817" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#627D98" text-anchor="start">Session, analytics, or logging SQL—not protected operation</text>
+<rect x="930" y="705" width="500" height="190" rx="22" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<rect x="930" y="705" width="14" height="190" rx="7" fill="#7656B6"/>
+<text x="972" y="765" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="700" fill="#7656B6" text-anchor="start">14</text>
+<text x="1042" y="763" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102A43" text-anchor="start">Additional unconfirmed</text>
+<text x="972" y="817" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" fill="#627D98" text-anchor="start">Plausible alert without enough permission/effect proof</text>
+<rect x="90" y="970" width="1620" height="120" rx="20" fill="#EAF8F5" stroke="#BEE8DF" stroke-width="2"/>
+<text x="900" y="1020" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#16A394" text-anchor="middle">Safe claim</text>
+<text x="900" y="1062" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#102A43" text-anchor="middle">Four clean reproductions + one earlier permission-aware validation</text>
+<text x="1710" y="1150" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#627D98" text-anchor="end">BACFuzz reproduction · Dec. 13, 2026</text>
+</svg>

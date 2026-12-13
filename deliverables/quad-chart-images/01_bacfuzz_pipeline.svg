@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#102A43" flood-opacity="0.12"/></filter>
+<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#147DCC"/></marker>
+</defs>
+<rect width="1800" height="1200" fill="#F7FAFC"/>
+<rect x="0" y="0" width="1800" height="18" fill="#18A4E0"/>
+<text x="90" y="92" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700" fill="#102A43" text-anchor="start">BACFuzz reproduction pipeline</text>
+<text x="90" y="142" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="400" fill="#627D98" text-anchor="start">How role-specific traffic becomes a permission-aware finding</text>
+<rect x="90" y="235" width="470" height="250" rx="24" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="144" cy="293" r="30" fill="#147DCC"/>
+<text x="144" y="302" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="188" y="303" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" fill="#102A43" text-anchor="start">MainDriver</text>
+<text x="132" y="367" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#243B53" text-anchor="start">Browse each role</text>
+<text x="132" y="411" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#627D98" text-anchor="start">Capture valid HTTP requests</text>
+<line x1="580" y1="360.0" x2="645" y2="360.0" stroke="#147DCC" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="665" y="235" width="470" height="250" rx="24" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="719" cy="293" r="30" fill="#18A4E0"/>
+<text x="719" y="302" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="763" y="303" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" fill="#102A43" text-anchor="start">Role corpus</text>
+<text x="707" y="367" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#243B53" text-anchor="start">Requests grouped by role</text>
+<text x="707" y="411" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#627D98" text-anchor="start">Shared parameter dictionary</text>
+<line x1="1155" y1="360.0" x2="1220" y2="360.0" stroke="#147DCC" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="1240" y="235" width="470" height="250" rx="24" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="1294" cy="293" r="30" fill="#7656B6"/>
+<text x="1294" y="302" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="1338" y="303" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" fill="#102A43" text-anchor="start">DeepSeek analysis</text>
+<text x="1282" y="367" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#243B53" text-anchor="start">Label reference parameters</text>
+<text x="1282" y="411" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#627D98" text-anchor="start">Avoid tokens and nonces</text>
+<line x1="1475.0" y1="509" x2="1475.0" y2="606" stroke="#147DCC" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="1240" y="630" width="470" height="250" rx="24" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="1294" cy="688" r="30" fill="#E59B24"/>
+<text x="1294" y="697" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="1338" y="698" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" fill="#102A43" text-anchor="start">ActiveChecker</text>
+<text x="1282" y="762" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#243B53" text-anchor="start">BFLA: cross-role replay</text>
+<text x="1282" y="806" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#627D98" text-anchor="start">BOLA: reference mutation</text>
+<line x1="1220" y1="755.0" x2="1155" y2="755.0" stroke="#147DCC" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="665" y="630" width="470" height="250" rx="24" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="719" cy="688" r="30" fill="#16A394"/>
+<text x="719" y="697" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="763" y="698" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" fill="#102A43" text-anchor="start">SQL oracle</text>
+<text x="707" y="762" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#243B53" text-anchor="start">Observe backend DML</text>
+<text x="707" y="806" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#627D98" text-anchor="start">Match request to effect</text>
+<line x1="645" y1="755.0" x2="580" y2="755.0" stroke="#147DCC" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="90" y="630" width="470" height="250" rx="24" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="144" cy="688" r="30" fill="#D9534F"/>
+<text x="144" y="697" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="188" y="698" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" fill="#102A43" text-anchor="start">Human validation</text>
+<text x="132" y="762" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500" fill="#243B53" text-anchor="start">Check intended permission</text>
+<text x="132" y="806" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#627D98" text-anchor="start">Clean before / after replay</text>
+<rect x="90" y="1000" width="1620" height="82" rx="18" fill="#E8F5FB" stroke="#B8E2F4" stroke-width="2"/>
+<text x="900" y="1052" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#102A43" text-anchor="middle">SQL evidence is necessary for effect — permission evidence is necessary for a vulnerability claim.</text>
+<text x="1710" y="1150" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#627D98" text-anchor="end">BACFuzz reproduction · Dec. 13, 2026</text>
+</svg>

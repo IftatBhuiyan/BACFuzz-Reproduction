@@ -201,7 +201,7 @@ On November 9, we restored the isolated BACFuzz runner after our previous SPHERE
 ## 12. Supporting project references
 
 - [Pinned BACFuzz research artifact](https://github.com/websecfuzz/BACFuzz/tree/94470790c0941c7cb628712b81e10e154d97928a).
-- [Recorded group-tooling revision](https://github.com/IftatBhuiyan/BACFuzz-Project/tree/31661519bb3f3d1790b233c66aee5a1e343bd496).
+- [Recorded group-tooling revision](https://github.com/IftatBhuiyan/BACFuzz-Reproduction/tree/3f814320bf5e7739d7075d3aa912174d92d2ab52).
 - [MainDriver procedure](main-driver.md), [setup notes](setup.md), [October baseline](browser-baseline.md), and [November readiness record](../evidence/sphere-readiness-Nov09.txt).
 
 These notes describe our own observations. They do not replace the research paper or establish that the preprint and final accepted manuscript are identical.

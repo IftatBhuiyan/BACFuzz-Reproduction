@@ -16,7 +16,7 @@ For a new checkout:
 
 ```sh
 git clone --branch final/post-midterm-reproduction-docs \
-  https://github.com/IftatBhuiyan/BACFuzz-Project.git
+  https://github.com/IftatBhuiyan/BACFuzz-Reproduction.git
 ```
 
 If Git reports local changes or a conflict, preserve that work before switching. Do not reset or overwrite another member's changes.

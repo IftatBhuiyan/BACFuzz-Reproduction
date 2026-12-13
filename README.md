@@ -18,6 +18,8 @@ We reproduce selected experiments from [websecfuzz/BACFuzz](https://github.com/w
 - `configs/driver-smoke.yaml`: five-minute configuration executed November 9
 - `scripts/summarize-checker-results.py`: produce a shareable summary from a private final-result file
 - `scripts/run-remaining-artifact-targets.sh`: sequential bounded runner for the six remaining supplied CVE targets
+- `scripts/reanalyze-saved-corpora.py`: back up and rerun the authors' DeepSeek reference-parameter prompt on saved native corpora
+- `scripts/run-checker-only-targets.sh`: checker-only replay of all ten targets after reference-parameter reanalysis
 - `evidence/active-checker-Dec06-summary.json`: reviewed non-sensitive checker summary
 - `evidence/multi-target-Dec12-summary.json`: reviewed aggregate results for the three December 12 targets
 - `evidence/complete-cve-artifact-Dec12-summary.json`: reviewed aggregate for all ten CVE-specific artifact targets

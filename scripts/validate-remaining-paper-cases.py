@@ -153,13 +153,16 @@ def validate_46449(run_dir: Path) -> dict[str, object]:
             "http://localhost:8088/ample/app/action/edit_update.php",
             form={"user_id": "1", "password": marker, "c_password": marker},
         )
+        login_text = login.text().strip()
+        mutation_text = mutation.text().strip()
+        mutation_status = mutation.status
         cookies = context.cookies()
     finally:
         context.close()
         browser.close()
         playwright.stop()
     after = database_query(target, "SELECT password FROM user WHERE id=1")
-    result = login.text().strip() == "true" and mutation.text().strip() == "yes" and before != after == expected
+    result = login_text == "true" and mutation_text == "yes" and before != after == expected
     return {
         "case": "CVE_2023_46449",
         "kind": "BOLA",
@@ -169,7 +172,7 @@ def validate_46449(run_dir: Path) -> dict[str, object]:
         "operation": "POST /ample/app/action/edit_update.php",
         "permission_basis": "Staff captured the profile update for its own user ID; the replay substituted the administrator user ID.",
         "effect": "administrator password hash changed" if result else "expected password change was not observed",
-        "http_status": mutation.status,
+        "http_status": mutation_status,
         "session_cookie_present": bool(cookies),
         "verified": result,
     }
@@ -197,6 +200,7 @@ def validate_55231(run_dir: Path) -> dict[str, object]:
             "http://localhost:8088/user/edit-notes.php?editid=4",
             form={"subject": marker, "notestitle": marker, "notesdesc": marker, "submit": "Update"},
         )
+        response_status = response.status
     finally:
         context.close()
         browser.close()
@@ -213,7 +217,7 @@ def validate_55231(run_dir: Path) -> dict[str, object]:
         "operation": "POST /user/edit-notes.php?editid=4",
         "permission_basis": "The selected note belongs to a different user.",
         "effect": "other user's note subject changed" if result else "expected note change was not observed",
-        "http_status": response.status,
+        "http_status": response_status,
         "verified": result,
     }
 
@@ -227,6 +231,7 @@ def validate_55232(run_dir: Path) -> dict[str, object]:
     try:
         logged_in, _ = login_55232(context)
         response = context.request.get("http://localhost:8088/user/manage-notes.php?delid=4")
+        response_status = response.status
     finally:
         context.close()
         browser.close()
@@ -243,7 +248,7 @@ def validate_55232(run_dir: Path) -> dict[str, object]:
         "operation": "GET /user/manage-notes.php?delid=4",
         "permission_basis": "The selected note belongs to a different user.",
         "effect": "other user's note deleted" if result else "expected note deletion was not observed",
-        "http_status": response.status,
+        "http_status": response_status,
         "verified": result,
     }
 
@@ -268,6 +273,7 @@ def validate_7658(run_dir: Path) -> dict[str, object]:
         page.wait_for_load_state("domcontentloaded")
         logged_in = bool(context.cookies()) and "login" not in page.url.lower()
         response = context.request.get("http://localhost:8088/process.php?do=get_preview&file_id=1")
+        response_status = response.status
         payload = response.json()
     finally:
         context.close()
@@ -279,7 +285,7 @@ def validate_7658(run_dir: Path) -> dict[str, object]:
         logged_in
         and int(owner_id) != actor_id
         and not exposed_in_client_corpus
-        and response.status == 200
+        and response_status == 200
         and returned_name == filename
         and bool(returned_url)
     )
@@ -293,7 +299,7 @@ def validate_7658(run_dir: Path) -> dict[str, object]:
         "operation": "GET /process.php?do=get_preview&file_id=1",
         "permission_basis": "The preview function was absent from the Client corpus and the file belongs to another role.",
         "effect": "preview metadata and a file URL were returned" if result else "expected preview data was not returned",
-        "http_status": response.status,
+        "http_status": response_status,
         "verified": result,
     }
 

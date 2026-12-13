@@ -20,14 +20,7 @@ ENTRY_RE = re.compile(
     r"^(?P<proof>\*\*)?(?P<number>\d+)\. \[(?P<role>[^\]]+)\] "
     r"(?P<reason>[^:]+):"
 )
-ALLOWED_PARAMETER_NAMES = {"del_id"}
-ALLOWED_SQL_PAIRS = {("UPDATE", "admin")}
-ALLOWED_PATHS = {
-    "/admin/Operation/Role.php",
-    "/admin/Operation/User.php",
-    "/admin/Operation/borrow.php",
-    "/admin/Operation/leaves.php",
-}
+SAFE_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$")
 SQL_PATTERNS = (
     ("UPDATE", re.compile(r"\bUPDATE\s+`?([A-Za-z0-9_]+)", re.IGNORECASE)),
     ("DELETE", re.compile(r"\bDELETE\s+FROM\s+`?([A-Za-z0-9_]+)", re.IGNORECASE)),
@@ -44,29 +37,33 @@ def parameter_names(text: str) -> list[str]:
     if not isinstance(value, (list, tuple, set)):
         return ["unparsed"] if text.strip() else []
     names = sorted(
-        item for item in value if isinstance(item, str) and item in ALLOWED_PARAMETER_NAMES
+        item for item in value if isinstance(item, str) and SAFE_NAME_RE.fullmatch(item)
     )
-    unknown = any(not isinstance(item, str) or item not in ALLOWED_PARAMETER_NAMES for item in value)
+    unknown = any(
+        not isinstance(item, str) or not SAFE_NAME_RE.fullmatch(item) for item in value
+    )
     if unknown:
         names.append("[redacted]")
     return names
 
 
 def sanitized_path(url: str) -> str:
-    """Emit only reviewed project routes; redact every other path completely."""
+    """Emit the URL path while dropping host, credentials, query, and fragment."""
     path = urlsplit(url).path
-    return path if path in ALLOWED_PATHS else "/[redacted]"
+    if not path.startswith("/") or any(ord(character) < 32 for character in path):
+        return "/[redacted]"
+    return path
 
 
 def sql_command_tables(text: str) -> list[dict[str, str]]:
     pairs: set[tuple[str, str]] = set()
     for command, pattern in SQL_PATTERNS:
         pairs.update((command, table) for table in pattern.findall(text))
-    reviewed = [pair for pair in sorted(pairs) if pair in ALLOWED_SQL_PAIRS]
-    output = [{"command": command, "table": table} for command, table in reviewed]
-    if any(pair not in ALLOWED_SQL_PAIRS for pair in pairs):
-        output.append({"command": "[redacted]", "table": "[redacted]"})
-    return output
+    return [
+        {"command": command, "table": table}
+        for command, table in sorted(pairs)
+        if SAFE_NAME_RE.fullmatch(table)
+    ]
 
 
 def summarize(path: Path) -> dict[str, object]:

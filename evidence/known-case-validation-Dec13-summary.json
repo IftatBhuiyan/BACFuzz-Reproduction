@@ -1,0 +1,44 @@
+{
+  "date_utc": "2026-12-13",
+  "method": "clean target reset followed by one unauthorized HTTP request and a database before/after query",
+  "private_run_directory": "/srv/bacfuzz/runs/known-case-validation-20261213T075349Z",
+  "results": [
+    {
+      "target": "CVE_2025_0843",
+      "actor": "anonymous",
+      "endpoint": "GET /del.php?del=<student_id>",
+      "database_effect": "student row count for the selected ID changed from 1 to 0",
+      "http_status": 302,
+      "result": "verified_before_after"
+    },
+    {
+      "target": "CVE_2025_3537",
+      "actor": "anonymous",
+      "endpoint": "POST /admin/update-user.php user_id=<user_id>",
+      "database_effect": "the selected user's name changed from the seeded value to the replay marker",
+      "http_status": 302,
+      "result": "verified_before_after"
+    },
+    {
+      "target": "CVE_2024_3139",
+      "actor": "anonymous",
+      "endpoint": "POST /lms/classes/Users.php?f=save id=<id>",
+      "database_effect": "the selected user's first name changed from the seeded value to the replay marker",
+      "http_status": 200,
+      "result": "verified_before_after"
+    },
+    {
+      "target": "CVE_2024_40480",
+      "actor": "anonymous",
+      "endpoint": "GET /admin/update.php?uemail=<email>",
+      "database_effect": "user row count for the selected email changed from 1 to 0",
+      "http_status": 302,
+      "result": "verified_before_after"
+    }
+  ],
+  "restoration": {
+    "target": "CVE_2025_0802",
+    "http_status": 200
+  },
+  "limits": "These four focused replays establish permission context and database effect for the named cases only. They do not validate the other checker candidates. Raw response bodies and runtime logs remain in the private run directory."
+}

@@ -1,0 +1,96 @@
+{
+  "claim_boundary": "All six entries have role or ownership evidence and an observed protected effect.",
+  "metadata": {
+    "docker": "Docker version 20.10.5+dfsg1, build 55c4c88",
+    "project_revision": "51e37eedb537ad37e9f066b365e9f12507f92ebe",
+    "python": "3.11.18",
+    "timestamp_utc": "20261213T162436Z",
+    "upstream_revision": "94470790c0941c7cb628712b81e10e154d97928a"
+  },
+  "private_run_directories": [
+    "/srv/bacfuzz/runs/remaining-paper-validation-20261213T162436Z",
+    "/srv/bacfuzz/runs/remaining-paper-validation-20261213T163423Z"
+  ],
+  "restoration": {
+    "http_status": 200,
+    "target": "CVE_2025_0802"
+  },
+  "results": [
+    {
+      "actor": "Staff",
+      "actor_object_id": 2,
+      "case": "CVE_2023_46449",
+      "effect": "administrator password hash changed",
+      "http_status": 200,
+      "kind": "BOLA",
+      "operation": "POST /ample/app/action/edit_update.php",
+      "permission_basis": "Staff captured the profile update for its own user ID; the replay substituted the administrator user ID.",
+      "session_cookie_present": true,
+      "target_object_id": 1,
+      "verified": true
+    },
+    {
+      "actor": "User",
+      "actor_user_id": 4,
+      "case": "CVE_2024_55231",
+      "effect": "other user's note subject changed",
+      "http_status": 200,
+      "kind": "BOLA",
+      "operation": "POST /user/edit-notes.php?editid=4",
+      "permission_basis": "The selected note belongs to a different user.",
+      "target_object_id": 4,
+      "target_owner_id": 2,
+      "verified": true
+    },
+    {
+      "actor": "User",
+      "actor_user_id": 4,
+      "case": "CVE_2024_55232",
+      "effect": "other user's note deleted",
+      "http_status": 200,
+      "kind": "BOLA",
+      "operation": "GET /user/manage-notes.php?delid=4",
+      "permission_basis": "The selected note belongs to a different user.",
+      "target_object_id": 4,
+      "target_owner_id": 2,
+      "verified": true
+    },
+    {
+      "actor": "Client",
+      "actor_user_id": 4,
+      "case": "CVE_2024_7658",
+      "effect": "preview metadata and a file URL were returned",
+      "http_status": 200,
+      "kind": "BFLA",
+      "operation": "GET /process.php?do=get_preview&file_id=1",
+      "permission_basis": "The preview function was absent from the Client corpus and the file belongs to another role.",
+      "target_object_id": 1,
+      "target_owner_id": 1,
+      "verified": true
+    },
+    {
+      "actor": "Anonymous",
+      "case": "CVE_2024_9082",
+      "effect": "administrator first name changed",
+      "http_status": 200,
+      "kind": "BFLA",
+      "operation": "POST /oews/classes/Users.php?f=save",
+      "permission_basis": "The user-management operation appears in the administrator interface and the request had no authenticated session.",
+      "target_object_id": 1,
+      "verified": true
+    },
+    {
+      "actor": "Anonymous",
+      "case": "CVE_2025_3536",
+      "effect": "employee account deleted",
+      "http_status": 200,
+      "kind": "BFLA",
+      "operation": "GET /admin/delete-user.php?id=4",
+      "permission_basis": "The endpoint is an administrator user-management operation and the request had no authenticated session.",
+      "target_object_id": 4,
+      "verified": true
+    }
+  ],
+  "scope": "clean targeted validation of the six remaining paper-known cases",
+  "verified_count": 6
+}
